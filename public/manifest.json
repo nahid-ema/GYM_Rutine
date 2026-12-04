@@ -1,11 +1,11 @@
 {
-  "name": "Iron Track",
-  "short_name": "Iron Track",
-  "description": "A fitness tracker for a specific gym routine.",
+  "name": "IronTrack — Workout Tracker",
+  "short_name": "IronTrack",
+  "description": "A 7-day gym workout routine and set tracker with weight logging, rest timer, and offline support.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fafafa",
-  "theme_color": "#18181b",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
   "icons": [
     {
       "src": "/icon.svg",
