@@ -16,6 +16,7 @@
   <meta name="application-name" content="IronTrack" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
 
   <!-- Distinctive Athletic & Technical Typography: Archivo + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -207,8 +208,12 @@
       <div class="flex items-center gap-3 min-w-0">
         <a href="#top" onclick="switchView('workout'); return false;" class="flex items-center gap-2.5 whitespace-nowrap shrink-0 group">
           <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 5v14M18 5v14M2 9v6M22 9v6M6 12h12" />
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="7.2" y="10.5" width="9.6" height="3" rx="1" fill="currentColor" opacity="0.9"/>
+              <rect x="4.5" y="5.5" width="3" height="13" rx="1.25" fill="currentColor"/>
+              <rect x="16.5" y="5.5" width="3" height="13" rx="1.25" fill="currentColor"/>
+              <rect x="1.5" y="8" width="2.2" height="8" rx="1" fill="currentColor" opacity="0.75"/>
+              <rect x="20.3" y="8" width="2.2" height="8" rx="1" fill="currentColor" opacity="0.75"/>
             </svg>
           </span>
           <span class="font-display font-bold text-lg tracking-tight text-primary">IronTrack</span>
