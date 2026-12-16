@@ -8,20 +8,21 @@
   <meta property="og:title" content="IronTrack — Workout Routine & Set Tracker" />
   <meta property="og:description" content="Track your 7-day training split, log weights and reps, monitor personal bests, and time your rest intervals offline." />
 
-  <!-- PWA & Mobile App Meta -->
-  <meta name="theme-color" content="#090b0e" id="metaThemeColor" />
+  <!-- Apple iOS & PWA Meta -->
+  <meta name="theme-color" content="#000000" id="metaThemeColor" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IronTrack" />
   <meta name="application-name" content="IronTrack" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
 
-  <!-- Distinctive Athletic & Technical Typography: Archivo + Plus Jakarta Sans + JetBrains Mono -->
+  <!-- Cross-platform geometric fallback matching Apple SF Pro & SF Mono proportions -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -31,9 +32,9 @@
       theme: {
         extend: {
           fontFamily: {
-            display: ['Archivo', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+            display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"SF Mono"', 'ui-monospace', 'SFMono-Regular', '"JetBrains Mono"', 'monospace']
           }
         }
       }
@@ -41,46 +42,65 @@
   </script>
 
   <style>
+    /* ============================================================
+       Apple iOS 26 Liquid Glass Semantic Design Tokens
+       ============================================================ */
     :root {
-      --bg-canvas: #f3f5f8;
-      --bg-surface: #ffffff;
-      --bg-surface-2: #eaeef4;
-      --bg-header: rgba(243, 245, 248, 0.88);
-      --border-subtle: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.16);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: rgba(5, 150, 105, 0.11);
-      --accent-ink: #ffffff;
-      --rest: #0284c7;
-      --rest-soft: rgba(2, 132, 199, 0.11);
-      --danger: #e11d48;
-      --danger-soft: rgba(225, 29, 72, 0.10);
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --ios-bg: #dbe7f7;
+      --ios-surface: rgba(255, 255, 255, 0.38);
+      --ios-surface-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.24) 48%, rgba(255, 255, 255, 0.48) 100%);
+      --ios-surface-elevated: rgba(255, 255, 255, 0.74);
+      --ios-fill: rgba(255, 255, 255, 0.34);
+      --ios-fill-secondary: rgba(255, 255, 255, 0.20);
+      --ios-fill-strong: rgba(120, 120, 128, 0.22);
+      --ios-glass: rgba(255, 255, 255, 0.32);
+      --ios-glass-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0.54) 100%);
+      --ios-rim-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.75) 100%);
+      --ios-glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.92), inset 0 -1px 1px rgba(255, 255, 255, 0.28);
+      --ios-separator: rgba(60, 60, 67, 0.10);
+      --ios-label: #000000;
+      --ios-label-secondary: rgba(28, 28, 30, 0.74);
+      --ios-label-tertiary: rgba(60, 60, 67, 0.50);
+      --ios-green: #24b04b;
+      --ios-green-hover: #1f9b41;
+      --ios-green-soft: rgba(52, 199, 89, 0.20);
+      --ios-green-ink: #ffffff;
+      --ios-blue: #007aff;
+      --ios-blue-soft: rgba(0, 122, 255, 0.16);
+      --ios-red: #ff3b30;
+      --ios-red-soft: rgba(255, 59, 48, 0.16);
+      --ios-orange: #e07b00;
+      --ios-shadow: 0 10px 36px rgba(15, 23, 42, 0.08);
+      --ios-glass-shadow: 0 16px 44px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
     html.dark {
-      --bg-canvas: #090b0e;
-      --bg-surface: #12161c;
-      --bg-surface-2: #1a2029;
-      --bg-header: rgba(9, 11, 14, 0.88);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
-      --text-primary: #f3f6fa;
-      --text-secondary: #9aa5b6;
-      --text-muted: #6b7688;
-      --accent: #10b981;
-      --accent-hover: #34d399;
-      --accent-soft: rgba(16, 185, 129, 0.13);
-      --accent-ink: #03150e;
-      --rest: #38bdf8;
-      --rest-soft: rgba(56, 189, 248, 0.13);
-      --danger: #f43f5e;
-      --danger-soft: rgba(244, 63, 94, 0.13);
-      --shadow-card: none;
+      --ios-bg: #03050a;
+      --ios-surface: rgba(255, 255, 255, 0.055);
+      --ios-surface-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 44%, rgba(255, 255, 255, 0.08) 100%);
+      --ios-surface-elevated: rgba(255, 255, 255, 0.17);
+      --ios-fill: rgba(255, 255, 255, 0.08);
+      --ios-fill-secondary: rgba(255, 255, 255, 0.045);
+      --ios-fill-strong: rgba(255, 255, 255, 0.22);
+      --ios-glass: rgba(16, 22, 34, 0.28);
+      --ios-glass-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.17) 0%, rgba(18, 24, 38, 0.42) 48%, rgba(255, 255, 255, 0.09) 100%);
+      --ios-rim-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.07) 44%, rgba(255, 255, 255, 0.24) 100%);
+      --ios-glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+      --ios-separator: rgba(255, 255, 255, 0.11);
+      --ios-label: #ffffff;
+      --ios-label-secondary: rgba(235, 235, 245, 0.74);
+      --ios-label-tertiary: rgba(235, 235, 245, 0.46);
+      --ios-green: #30d158;
+      --ios-green-hover: #3ee066;
+      --ios-green-soft: rgba(48, 209, 88, 0.20);
+      --ios-green-ink: #031a09;
+      --ios-blue: #0a84ff;
+      --ios-blue-soft: rgba(10, 132, 255, 0.20);
+      --ios-red: #ff453a;
+      --ios-red-soft: rgba(255, 69, 58, 0.20);
+      --ios-orange: #ff9f0a;
+      --ios-shadow: 0 12px 38px rgba(0, 0, 0, 0.34);
+      --ios-glass-shadow: 0 20px 52px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.32);
     }
 
     * {
@@ -88,16 +108,101 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", sans-serif;
+      background-color: var(--ios-bg);
+      color: var(--ios-label);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
       min-height: 100dvh;
-      letter-spacing: 0.005em;
+      letter-spacing: -0.006em;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .font-display {
-      font-family: 'Archivo', sans-serif;
+    /* Flowing Liquid Light Backdrop Behind Optical Glass */
+    .ios-ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      will-change: transform;
+      opacity: 0.75;
+    }
+
+    .liquid-orb-1 {
+      width: 62vw;
+      height: 62vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: -12%;
+      left: -10%;
+      background: radial-gradient(circle at 35% 35%, rgba(10, 132, 255, 0.55), rgba(50, 173, 230, 0.16) 70%, transparent);
+      animation: liquidDrift1 18s ease-in-out infinite alternate;
+    }
+
+    .liquid-orb-2 {
+      width: 58vw;
+      height: 58vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: 18%;
+      right: -14%;
+      background: radial-gradient(circle at 45% 45%, rgba(48, 209, 88, 0.48), rgba(52, 199, 89, 0.12) 70%, transparent);
+      animation: liquidDrift2 22s ease-in-out infinite alternate;
+    }
+
+    .liquid-orb-3 {
+      width: 65vw;
+      height: 65vw;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -18%;
+      left: 20%;
+      background: radial-gradient(circle at 50% 50%, rgba(94, 92, 230, 0.42), rgba(56, 189, 248, 0.18) 65%, transparent);
+      animation: liquidDrift3 26s ease-in-out infinite alternate;
+    }
+
+    html:not(.dark) .liquid-orb-1 {
+      background: radial-gradient(circle at 35% 35%, rgba(0, 122, 255, 0.36), rgba(90, 200, 250, 0.18) 70%, transparent);
+    }
+    html:not(.dark) .liquid-orb-2 {
+      background: radial-gradient(circle at 45% 45%, rgba(52, 199, 89, 0.34), rgba(100, 210, 255, 0.16) 70%, transparent);
+    }
+    html:not(.dark) .liquid-orb-3 {
+      background: radial-gradient(circle at 50% 50%, rgba(175, 82, 222, 0.22), rgba(50, 173, 230, 0.24) 65%, transparent);
+    }
+
+    @keyframes liquidDrift1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(8vw, 10vh, 0) scale(1.12); }
+    }
+    @keyframes liquidDrift2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+      100% { transform: translate3d(-9vw, 12vh, 0) scale(0.94); }
+    }
+    @keyframes liquidDrift3 {
+      0%   { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(6vw, -10vh, 0) scale(1.1); }
+    }
+
+    .ios-large-title {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.026em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+
+    .ios-title {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.018em;
       text-wrap: balance;
     }
 
@@ -105,48 +210,145 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
+    /* Liquid Glass Inset Card with Optical Rim Refraction */
+    :where(.ios-card, .ios-glass-float:not(.fixed)) {
+      position: relative;
+    }
+    .ios-card {
+      background-image: var(--ios-surface-sheen);
+      background-color: var(--ios-surface);
+      -webkit-backdrop-filter: saturate(210%) blur(24px);
+      backdrop-filter: saturate(210%) blur(24px);
+      box-shadow: var(--ios-shadow), var(--ios-glass-specular);
+    }
+    .ios-card::before,
+    .ios-glass-float::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--ios-rim-gradient);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
-    .surface-inset {
-      background-color: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
+    /* Floating Optical Liquid Glass (Header Capsule, Live Activity Pill, Sheets, Alerts) */
+    .ios-glass-float {
+      background: var(--ios-glass-strong);
+      -webkit-backdrop-filter: saturate(230%) blur(28px) brightness(1.06);
+      backdrop-filter: saturate(230%) blur(28px) brightness(1.06);
+      box-shadow: var(--ios-glass-shadow), var(--ios-glass-specular);
     }
 
-    .text-primary { color: var(--text-primary); }
-    .text-secondary { color: var(--text-secondary); }
-    .text-muted { color: var(--text-muted); }
-    .text-accent { color: var(--accent); }
-    .text-rest { color: var(--rest); }
-    .text-danger { color: var(--danger); }
-
-    .btn-accent {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-    }
-    .btn-accent:hover {
-      background-color: var(--accent-hover);
+    .ios-fill {
+      background-color: var(--ios-fill);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 0.5px solid var(--ios-separator);
     }
 
-    .input-field {
-      background-color: var(--bg-surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+    .ios-fill-secondary {
+      background-color: var(--ios-fill-secondary);
+    }
+
+    .ios-separator {
+      border-color: var(--ios-separator);
+    }
+
+    .text-ios-label { color: var(--ios-label); }
+    .text-ios-secondary { color: var(--ios-label-secondary); }
+    .text-ios-tertiary { color: var(--ios-label-tertiary); }
+    .text-ios-green { color: var(--ios-green); }
+    .text-ios-blue { color: var(--ios-blue); }
+    .text-ios-red { color: var(--ios-red); }
+    .text-ios-orange { color: var(--ios-orange); }
+
+    /* Liquid Gel Buttons */
+    .ios-btn-primary {
+      background: linear-gradient(180deg, rgba(64, 224, 108, 0.92) 0%, rgba(36, 176, 75, 0.92) 100%);
+      color: var(--ios-green-ink);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45), 0 6px 20px rgba(48, 209, 88, 0.25);
+    }
+    .ios-btn-primary:hover {
+      background: linear-gradient(180deg, rgba(78, 232, 120, 0.96) 0%, rgba(42, 192, 84, 0.96) 100%);
+    }
+
+    .ios-btn-blue {
+      background: linear-gradient(180deg, rgba(40, 152, 255, 0.92) 0%, rgba(10, 132, 255, 0.92) 100%);
+      color: #ffffff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45), 0 6px 20px rgba(10, 132, 255, 0.26);
+    }
+
+    /* Frosted iOS Numeric Field */
+    .ios-input {
+      background-color: var(--ios-fill);
+      border: 1px solid var(--ios-separator);
+      color: var(--ios-label);
       transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
     }
-    .input-field:focus {
+    .ios-input:focus {
       outline: none;
-      border-color: var(--accent);
-      background-color: var(--bg-surface);
+      border-color: var(--ios-green);
+      background-color: var(--ios-surface-elevated);
     }
-    .input-field::placeholder {
-      color: var(--text-muted);
+    .ios-input::placeholder {
+      color: var(--ios-label-tertiary);
     }
 
-    /* Hide number input spinners for clean gym entry */
+    /* Native iOS UISwitch */
+    .ios-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .ios-switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-switch-track {
+      width: 51px;
+      height: 31px;
+      border-radius: 9999px;
+      background-color: var(--ios-fill-strong);
+      transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+    }
+    .ios-switch-thumb {
+      width: 27px;
+      height: 27px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18), 0 1px 1px rgba(0, 0, 0, 0.12);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateX(0);
+    }
+    .ios-switch input:checked + .ios-switch-track {
+      background-color: var(--ios-green);
+    }
+    .ios-switch input:checked + .ios-switch-track .ios-switch-thumb {
+      transform: translateX(20px);
+    }
+    .ios-switch input:focus-visible + .ios-switch-track {
+      outline: 2px solid var(--ios-green);
+      outline-offset: 2px;
+    }
+
+    /* Hide number spinners */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -158,36 +360,29 @@
 
     /* Clean scrollbars */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
+      background: var(--ios-fill-strong);
       border-radius: 9999px;
     }
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
 
-    /* Focus visibility */
+    /* Focus rings */
     button:focus-visible,
     input:focus-visible,
-    textarea:focus-visible,
     a:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--ios-blue);
       outline-offset: 2px;
     }
 
-    /* Subtle compositor-only transitions */
-    .tap-scale {
+    /* iOS Spring Tap Feedback */
+    .ios-tap {
       transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease;
     }
-    .tap-scale:active {
-      transform: scale(0.97);
+    .ios-tap:active {
+      transform: scale(0.96);
+      opacity: 0.85;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -200,15 +395,22 @@
 </head>
 <body class="antialiased selection:bg-emerald-500/25">
 
-  <!-- Sticky Top App Bar (56px height — strictly compact for mobile sticky budget) -->
-  <header class="sticky top-0 z-40 h-14 backdrop-blur-md border-b" style="background-color: var(--bg-header); border-color: var(--border-subtle);">
-    <div class="w-full max-w-6xl mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-4">
+  <!-- Flowing Liquid Light Orbs Behind Optical Glass -->
+  <div class="ios-ambient-bg" aria-hidden="true">
+    <div class="liquid-orb liquid-orb-1"></div>
+    <div class="liquid-orb liquid-orb-2"></div>
+    <div class="liquid-orb liquid-orb-3"></div>
+  </div>
 
-      <!-- Zone 1: Brand Wordmark + Live Date & Time -->
-      <div class="flex items-center gap-3 min-w-0">
-        <a href="#top" onclick="switchView('workout'); return false;" class="flex items-center gap-2.5 whitespace-nowrap shrink-0 group">
-          <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <!-- Floating iOS 26 Liquid Glass Navigation Capsule (44px mobile / 48px desktop) -->
+  <div class="sticky top-2 z-40 px-3 lg:px-6 pointer-events-none">
+    <header class="pointer-events-auto w-full max-w-6xl mx-auto h-11 md:h-12 rounded-full ios-glass-float px-3.5 sm:px-5 flex items-center justify-between gap-4">
+
+      <!-- Zone 1: Brand Emblem + Wordmark + Live Date & Time -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="#top" onclick="switchView('workout'); return false;" class="flex items-center gap-2 whitespace-nowrap shrink-0 ios-tap">
+          <span class="w-7 h-7 rounded-[9px] flex items-center justify-center shrink-0" style="background-color: var(--ios-green-soft); color: var(--ios-green);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="7.2" y="10.5" width="9.6" height="3" rx="1" fill="currentColor" opacity="0.9"/>
               <rect x="4.5" y="5.5" width="3" height="13" rx="1.25" fill="currentColor"/>
               <rect x="16.5" y="5.5" width="3" height="13" rx="1.25" fill="currentColor"/>
@@ -216,231 +418,247 @@
               <rect x="20.3" y="8" width="2.2" height="8" rx="1" fill="currentColor" opacity="0.75"/>
             </svg>
           </span>
-          <span class="font-display font-bold text-lg tracking-tight text-primary">IronTrack</span>
+          <span class="ios-title font-bold text-[17px] text-ios-label">IronTrack</span>
         </a>
-        <span aria-hidden="true" class="text-muted select-none">·</span>
-        <span id="currentDateDisplay" class="font-mono text-xs sm:text-[13px] font-medium text-secondary tabular-nums truncate">
-          Loading clock...
+        <span aria-hidden="true" class="text-ios-tertiary select-none">·</span>
+        <span id="currentDateDisplay" class="text-[12px] sm:text-[13px] font-medium text-ios-secondary tabular-nums truncate">
+          Loading...
         </span>
       </div>
 
-      <!-- Zone 2: Clean Desktop Text Navigation -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary">
-        <button onclick="switchView('workout')" data-nav-view="workout" class="nav-link py-1 whitespace-nowrap shrink-0 transition-colors text-primary border-b-2" style="border-color: var(--accent);">
-          Today's Split
+      <!-- Zone 2: Desktop Clean Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-[14px] font-semibold" aria-label="Primary">
+        <button onclick="switchView('workout')" data-nav-view="workout" class="nav-link py-1 whitespace-nowrap shrink-0 transition-colors text-ios-label border-b-2" style="border-color: var(--ios-green);">
+          Workout
         </button>
-        <button onclick="switchView('history')" data-nav-view="history" class="nav-link py-1 whitespace-nowrap shrink-0 transition-colors text-secondary hover:text-primary border-b-2 border-transparent">
+        <button onclick="switchView('history')" data-nav-view="history" class="nav-link py-1 whitespace-nowrap shrink-0 transition-colors text-ios-secondary hover:text-ios-label border-b-2 border-transparent">
           History
         </button>
-        <button onclick="switchView('plan')" data-nav-view="plan" class="nav-link py-1 whitespace-nowrap shrink-0 transition-colors text-secondary hover:text-primary border-b-2 border-transparent">
+        <button onclick="switchView('plan')" data-nav-view="plan" class="nav-link py-1 whitespace-nowrap shrink-0 transition-colors text-ios-secondary hover:text-ios-label border-b-2 border-transparent">
           Weekly Plan
         </button>
       </nav>
 
-      <!-- Zone 3: Compact Utility Controls -->
+      <!-- Zone 3: iOS SF-Style Toolbar Actions -->
       <div class="flex items-center gap-1 shrink-0">
-        <!-- Audio Toggle -->
-        <button id="soundToggleBtn" onclick="toggleAudioChime()" title="Toggle rest timer chime" aria-label="Toggle rest timer chime" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-secondary hover:text-primary transition-colors tap-scale">
-          <svg id="soundIconOn" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <!-- Audio Chime Toggle -->
+        <button id="soundToggleBtn" onclick="toggleAudioChime()" title="Toggle rest timer chime" aria-label="Toggle rest timer chime" class="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-ios-blue hover:opacity-80 transition-opacity ios-tap">
+          <svg id="soundIconOn" class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
           </svg>
-          <svg id="soundIconOff" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="soundIconOff" class="w-[19px] h-[19px] hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
           </svg>
         </button>
 
-        <!-- Theme Toggle -->
-        <button id="themeToggleBtn" onclick="toggleTheme()" title="Switch light or dark theme" aria-label="Switch light or dark theme" class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-secondary hover:text-primary transition-colors tap-scale">
-          <svg id="themeIconSun" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <!-- Appearance Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="Switch Light or Dark appearance" aria-label="Switch Light or Dark appearance" class="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-ios-blue hover:opacity-80 transition-opacity ios-tap">
+          <svg id="themeIconSun" class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-          <svg id="themeIconMoon" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="themeIconMoon" class="w-[19px] h-[19px] hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
 
-        <!-- Unit Toggle (kg / lb) -->
-        <button id="unitToggleBtn" onclick="toggleWeightUnit()" title="Switch weight unit" class="min-h-[40px] px-2.5 rounded-xl font-mono text-xs font-semibold text-secondary hover:text-primary surface-inset transition-colors whitespace-nowrap shrink-0 tap-scale">
+        <!-- Weight Unit Pill Toggle (Interactive Control) -->
+        <button id="unitToggleBtn" onclick="toggleWeightUnit()" title="Switch kg or lb" class="min-h-[34px] px-3 rounded-full ios-fill text-[13px] font-semibold text-ios-label hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 ios-tap">
           kg
         </button>
 
-        <!-- Install PWA Button (hidden until browser fires beforeinstallprompt) -->
-        <button id="installPwaBtn" onclick="triggerPwaInstall()" class="hidden ml-1 min-h-[40px] px-3 rounded-xl text-xs font-semibold btn-accent whitespace-nowrap shrink-0 tap-scale">
-          Install
+        <!-- Install PWA Button (hidden until browser prompts) -->
+        <button id="installPwaBtn" onclick="triggerPwaInstall()" class="hidden ml-1 min-h-[34px] px-3.5 rounded-full text-[13px] font-semibold ios-btn-blue whitespace-nowrap shrink-0 ios-tap">
+          Get App
         </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
-  <!-- Main Workspace Container -->
-  <div id="top" class="w-full max-w-6xl mx-auto px-4 lg:px-6 pt-4 pb-24 lg:pb-12">
+  <!-- Main Workspace -->
+  <div id="top" class="relative z-10 w-full max-w-6xl mx-auto px-4 lg:px-6 pt-4 pb-24 lg:pb-14">
 
-    <!-- Mobile Segmented View Bar (In-flow, not sticky, keeps sticky height under 15%) -->
-    <div class="md:hidden mb-4 p-1 rounded-xl surface-inset grid grid-cols-3 gap-1" role="tablist" aria-label="App Views">
-      <button onclick="switchView('workout')" data-mobile-nav="workout" class="mobile-nav-btn min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors">
+    <!-- iOS Segmented Control (Mobile / Tablet In-Flow View Switcher) -->
+    <div class="md:hidden mb-4 p-[3px] rounded-[11px] ios-fill grid grid-cols-3 gap-0.5" role="tablist" aria-label="Views">
+      <button onclick="switchView('workout')" data-mobile-nav="workout" class="mobile-nav-btn min-h-[36px] rounded-[8.5px] text-[13px] font-semibold whitespace-nowrap transition-all">
         Workout
       </button>
-      <button onclick="switchView('history')" data-mobile-nav="history" class="mobile-nav-btn min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors">
+      <button onclick="switchView('history')" data-mobile-nav="history" class="mobile-nav-btn min-h-[36px] rounded-[8.5px] text-[13px] font-semibold whitespace-nowrap transition-all">
         History
       </button>
-      <button onclick="switchView('plan')" data-mobile-nav="plan" class="mobile-nav-btn min-h-[40px] rounded-lg text-xs font-semibold whitespace-nowrap transition-colors">
+      <button onclick="switchView('plan')" data-mobile-nav="plan" class="mobile-nav-btn min-h-[36px] rounded-[8.5px] text-[13px] font-semibold whitespace-nowrap transition-all">
         Weekly Plan
       </button>
     </div>
 
-    <!-- VIEW 1: WORKOUT TRACKER (Responsive 12-Col Desktop / Single-Col Mobile) -->
+    <!-- ====================================================
+         VIEW 1: WORKOUT TRACKER (iOS Inset Grouped + Fitness)
+         ==================================================== -->
     <div id="view-workout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-      <!-- Left Main Column: Day Selector, Session Header, Exercise Cards -->
+      <!-- Left Column: iOS Large Title, Calendar Strip, Summary Card, Exercise Cards -->
       <div class="lg:col-span-8 space-y-5 min-w-0">
 
-        <!-- 7-Day Split Switcher (Saturday to Friday) -->
-        <section aria-label="Weekly schedule">
-          <div id="dayTabsContainer" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+        <!-- iOS Large Title Header -->
+        <div class="px-1 flex items-end justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 text-[13px] font-medium text-ios-secondary">
+              <span id="daySplitKicker">Chest + Triceps</span>
+              <span aria-hidden="true">·</span>
+              <span id="dayFocusKicker" class="truncate">Upper push strength &amp; triceps volume</span>
+              <span id="todayIndicatorText" class="hidden text-ios-green font-semibold whitespace-nowrap">· Today</span>
+            </div>
+            <h1 id="dayWorkoutTitle" class="ios-large-title text-[32px] sm:text-[36px] font-bold text-ios-label mt-0.5">
+              Saturday
+            </h1>
+          </div>
+
+          <!-- Apple Fitness Micro Progress Ring (Mobile + Tablet visible, Desktop also has sidebar) -->
+          <div id="headerRingWrap" class="flex items-center gap-2.5 shrink-0 pb-0.5">
+            <div class="relative w-12 h-12 flex items-center justify-center">
+              <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="4.5" fill="transparent" style="color: var(--ios-fill);" />
+                <circle id="headerActivityRing" cx="24" cy="24" r="19" stroke="currentColor" stroke-width="4.5" fill="transparent" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round" style="color: var(--ios-green); transition: stroke-dashoffset 280ms cubic-bezier(0.16, 1, 0.3, 1);" />
+              </svg>
+              <span id="headerRingPct" class="absolute text-[11px] font-bold tabular-nums text-ios-label">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- iOS Calendar Day Strip (Saturday to Friday) -->
+        <section aria-label="Weekly day selector" class="ios-card rounded-[20px] p-1.5">
+          <div id="dayTabsContainer" class="grid grid-cols-7 gap-1">
             <!-- Injected via JS -->
           </div>
         </section>
 
-        <!-- Active Day Header & Session Telemetry -->
-        <section class="surface-card rounded-2xl p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 text-xs font-medium text-secondary">
-                <span id="daySplitKicker">Push A</span>
-                <span aria-hidden="true">·</span>
-                <span id="dayFocusKicker">Chest &amp; Triceps</span>
-                <span id="todayIndicatorText" class="hidden text-accent font-semibold">· Today</span>
-              </div>
-              <h1 id="dayWorkoutTitle" class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-primary mt-1">
-                Saturday
-              </h1>
-            </div>
-
-            <!-- Unboxed Tabular Summary Metrics -->
-            <div id="workoutMetricsRow" class="flex items-center gap-5 sm:gap-6 shrink-0">
-              <div>
-                <div class="text-[11px] font-medium text-muted">Sets</div>
-                <div class="font-mono text-lg font-bold tabular-nums text-primary">
-                  <span id="completedSetsRatio" class="text-accent">0</span><span class="text-muted font-normal">/</span><span id="totalSetsCount">11</span>
-                </div>
-              </div>
-              <div>
-                <div class="text-[11px] font-medium text-muted">Volume</div>
-                <div class="font-mono text-lg font-bold tabular-nums text-primary">
-                  <span id="sessionVolumeVal">0</span> <span class="text-xs font-normal text-secondary unit-label">kg</span>
-                </div>
-              </div>
-              <div>
-                <div class="text-[11px] font-medium text-muted">Elapsed</div>
-                <button onclick="toggleSessionStopwatch()" title="Start or pause session stopwatch" class="font-mono text-lg font-bold tabular-nums text-primary hover:text-accent transition-colors text-left">
-                  <span id="sessionElapsedVal">00:00</span>
-                </button>
+        <!-- Session Telemetry & Controls Card (iOS Inset Grouped Card) -->
+        <section id="sessionSummaryCard" class="ios-card rounded-[22px] overflow-hidden">
+          <div id="workoutMetricsRow" class="grid grid-cols-3 divide-x ios-separator">
+            <div class="p-4">
+              <div class="text-[12px] font-medium text-ios-secondary">Sets Done</div>
+              <div class="text-[22px] font-bold tabular-nums text-ios-label mt-0.5">
+                <span id="completedSetsRatio" class="text-ios-green">0</span><span class="text-ios-tertiary font-medium">/</span><span id="totalSetsCount">11</span>
               </div>
             </div>
+            <div class="p-4">
+              <div class="text-[12px] font-medium text-ios-secondary">Volume</div>
+              <div class="text-[22px] font-bold tabular-nums text-ios-label mt-0.5">
+                <span id="sessionVolumeVal">0</span> <span class="text-[13px] font-medium text-ios-secondary unit-label">kg</span>
+              </div>
+            </div>
+            <button type="button" onclick="toggleSessionStopwatch()" title="Start or pause session stopwatch" class="p-4 text-left hover:opacity-85 transition-opacity">
+              <div class="text-[12px] font-medium text-ios-secondary">Elapsed</div>
+              <div id="sessionElapsedVal" class="text-[22px] font-bold tabular-nums text-ios-label mt-0.5">00:00</div>
+            </button>
           </div>
 
-          <!-- Progress Track -->
-          <div id="progressBarWrap" class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-surface-2);">
-            <div id="dayProgressBar" class="h-full rounded-full transition-all duration-200 ease-out" style="width: 0%; background-color: var(--accent);"></div>
+          <!-- Hairline Progress Line -->
+          <div class="w-full h-[3px]" style="background-color: var(--ios-fill-secondary);">
+            <div id="dayProgressBar" class="h-full transition-all duration-300 ease-out" style="width: 0%; background-color: var(--ios-green);"></div>
           </div>
 
-          <!-- Action Row -->
-          <div id="workoutActionRow" class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <!-- iOS Action Strip -->
+          <div id="workoutActionRow" class="p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <button id="finishWorkoutBtn" onclick="openFinishModal()" class="min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-accent whitespace-nowrap shrink-0 tap-scale disabled:opacity-40 disabled:cursor-not-allowed">
-                Finish &amp; Log Session
+              <button id="finishWorkoutBtn" onclick="openFinishModal()" class="min-h-[44px] px-5 rounded-full text-[14px] font-semibold ios-btn-primary whitespace-nowrap shrink-0 ios-tap disabled:opacity-35 disabled:cursor-not-allowed">
+                Finish Workout
               </button>
-              <button id="stopwatchToggleBtn" onclick="toggleSessionStopwatch()" class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium surface-inset text-secondary hover:text-primary whitespace-nowrap shrink-0 tap-scale">
+              <button id="stopwatchToggleBtn" onclick="toggleSessionStopwatch()" class="min-h-[44px] px-4 rounded-full text-[14px] font-semibold ios-fill text-ios-label hover:opacity-85 whitespace-nowrap shrink-0 ios-tap">
                 Start Clock
               </button>
             </div>
-            <button onclick="promptResetDay()" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium text-muted hover:text-danger transition-colors whitespace-nowrap shrink-0">
+            <button onclick="promptResetDay()" class="min-h-[44px] px-3.5 rounded-full text-[14px] font-medium text-ios-red hover:opacity-80 whitespace-nowrap shrink-0 ios-tap">
               Reset Day
             </button>
           </div>
         </section>
 
-        <!-- Dynamic Exercise Cards OR Rest Day Recovery Cards -->
+        <!-- Exercise Cards or Rest Day Recovery Checklist -->
         <main id="mainContentArea" class="space-y-4">
           <!-- Injected via JS -->
         </main>
       </div>
 
-      <!-- Right Sidebar Rail (Desktop Only — Rest Timer, Weekly Consistency, Recent Logs) -->
-      <aside class="hidden lg:flex lg:col-span-4 flex-col gap-5 sticky top-20">
+      <!-- Right Sidebar Rail (Desktop: Rest Timer + Activity Rings + Recent History) -->
+      <aside class="hidden lg:flex lg:col-span-4 flex-col gap-5 sticky top-16">
 
-        <!-- Desktop Rest Timer Panel -->
-        <section class="surface-card rounded-2xl p-5 space-y-4" aria-label="Rest Timer">
+        <!-- iOS Clock-Style Rest Timer Panel -->
+        <section class="ios-card rounded-[24px] p-5 space-y-4" aria-label="Rest Timer">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-display text-base font-bold text-primary">Rest Timer</h2>
-              <p id="desktopTimerStatus" class="text-xs text-secondary mt-0.5">Ready for next set</p>
+              <h2 class="ios-title text-[17px] font-semibold text-ios-label">Rest Timer</h2>
+              <p id="desktopTimerStatus" class="text-[13px] text-ios-secondary">Ready for next set</p>
             </div>
-            <label class="flex items-center gap-2 text-xs text-secondary cursor-pointer select-none">
-              <input id="autoRestCheckbox" type="checkbox" onchange="toggleAutoRest(this.checked)" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
-              <span>Auto-start</span>
+            <label class="ios-switch" title="Auto-start rest timer when checking off a set">
+              <input id="autoRestCheckbox" type="checkbox" onchange="toggleAutoRest(this.checked)" aria-label="Auto-start rest timer" />
+              <span class="ios-switch-track"><span class="ios-switch-thumb"></span></span>
             </label>
           </div>
 
-          <!-- Progress Ring & Countdown -->
+          <div class="flex items-center justify-between text-[12px] text-ios-secondary px-0.5">
+            <span>Auto-start after checking set</span>
+            <span class="font-medium text-ios-label" id="desktopAutoLabel">On</span>
+          </div>
+
+          <!-- Dial Ring -->
           <div class="flex items-center justify-center py-2">
-            <div class="relative w-36 h-36 flex items-center justify-center">
-              <svg class="w-36 h-36 -rotate-90" viewBox="0 0 144 144">
-                <circle cx="72" cy="72" r="62" stroke="currentColor" stroke-width="6" fill="transparent" style="color: var(--bg-surface-2);" />
-                <circle id="desktopTimerRing" cx="72" cy="72" r="62" stroke="currentColor" stroke-width="6" fill="transparent" stroke-dasharray="389.56" stroke-dashoffset="0" stroke-linecap="round" style="color: var(--accent); transition: stroke-dashoffset 250ms linear;" />
+            <div class="relative w-40 h-40 flex items-center justify-center">
+              <svg class="w-40 h-40 -rotate-90" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="68" stroke="currentColor" stroke-width="7" fill="transparent" style="color: var(--ios-fill);" />
+                <circle id="desktopTimerRing" cx="80" cy="80" r="68" stroke="currentColor" stroke-width="7" fill="transparent" stroke-dasharray="427.26" stroke-dashoffset="0" stroke-linecap="round" style="color: var(--ios-green); transition: stroke-dashoffset 250ms linear;" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span id="desktopTimerDigits" class="font-mono text-3xl font-bold tabular-nums text-primary">01:30</span>
-                <span id="desktopTimerTarget" class="text-[11px] text-muted font-mono tabular-nums mt-0.5">of 01:30</span>
+                <span id="desktopTimerDigits" class="text-[36px] font-light tracking-tight tabular-nums text-ios-label">01:30</span>
+                <span id="desktopTimerTarget" class="text-[12px] font-medium text-ios-tertiary tabular-nums mt-0.5">of 01:30</span>
               </div>
             </div>
           </div>
 
-          <!-- Presets -->
-          <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Rest timer presets">
-            <button onclick="setTimerPreset(60)" data-preset="60" class="preset-btn min-h-[40px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary hover:text-primary transition-colors tap-scale">60s</button>
-            <button onclick="setTimerPreset(90)" data-preset="90" class="preset-btn min-h-[40px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary hover:text-primary transition-colors tap-scale">90s</button>
-            <button onclick="setTimerPreset(120)" data-preset="120" class="preset-btn min-h-[40px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary hover:text-primary transition-colors tap-scale">2m</button>
-            <button onclick="setTimerPreset(180)" data-preset="180" class="preset-btn min-h-[40px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary hover:text-primary transition-colors tap-scale">3m</button>
+          <!-- iOS Segmented Interval Presets -->
+          <div class="p-[3px] rounded-[11px] ios-fill grid grid-cols-4 gap-0.5" role="group" aria-label="Rest timer presets">
+            <button onclick="setTimerPreset(60)" data-preset="60" class="preset-btn min-h-[36px] rounded-[8.5px] text-[13px] font-semibold tabular-nums transition-all ios-tap">60s</button>
+            <button onclick="setTimerPreset(90)" data-preset="90" class="preset-btn min-h-[36px] rounded-[8.5px] text-[13px] font-semibold tabular-nums transition-all ios-tap">90s</button>
+            <button onclick="setTimerPreset(120)" data-preset="120" class="preset-btn min-h-[36px] rounded-[8.5px] text-[13px] font-semibold tabular-nums transition-all ios-tap">2m</button>
+            <button onclick="setTimerPreset(180)" data-preset="180" class="preset-btn min-h-[36px] rounded-[8.5px] text-[13px] font-semibold tabular-nums transition-all ios-tap">3m</button>
           </div>
 
           <!-- Transport Controls -->
           <div class="grid grid-cols-4 gap-2">
-            <button onclick="adjustTimer(-15)" class="min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary hover:text-primary tap-scale">−15s</button>
-            <button id="desktopTimerPlayBtn" onclick="toggleTimerRunning()" class="col-span-2 min-h-[44px] rounded-xl text-sm font-semibold btn-accent flex items-center justify-center gap-1.5 tap-scale">
+            <button onclick="adjustTimer(-15)" class="min-h-[44px] rounded-full text-[13px] font-semibold tabular-nums ios-fill text-ios-label hover:opacity-80 ios-tap">−15s</button>
+            <button id="desktopTimerPlayBtn" onclick="toggleTimerRunning()" class="col-span-2 min-h-[44px] rounded-full text-[15px] font-semibold ios-btn-primary flex items-center justify-center ios-tap">
               <span id="desktopPlayLabel">Start</span>
             </button>
-            <button onclick="adjustTimer(30)" class="min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary hover:text-primary tap-scale">+30s</button>
+            <button onclick="adjustTimer(30)" class="min-h-[44px] rounded-full text-[13px] font-semibold tabular-nums ios-fill text-ios-label hover:opacity-80 ios-tap">+30s</button>
           </div>
 
-          <button onclick="resetTimer()" class="w-full min-h-[40px] rounded-xl text-xs font-medium text-muted hover:text-primary transition-colors">
+          <button onclick="resetTimer()" class="w-full min-h-[36px] text-[13px] font-medium text-ios-blue hover:opacity-80 transition-opacity">
             Reset Countdown
           </button>
         </section>
 
         <!-- Weekly Consistency Card -->
-        <section class="surface-card rounded-2xl p-5 space-y-4">
+        <section class="ios-card rounded-[24px] p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-display text-base font-bold text-primary">This Week</h2>
-            <span id="weeklyCompletionText" class="font-mono text-xs font-semibold text-accent tabular-nums">0 / 54 sets</span>
+            <h2 class="ios-title text-[17px] font-semibold text-ios-label">Weekly Ring</h2>
+            <span id="weeklyCompletionText" class="text-[13px] font-semibold text-ios-green tabular-nums">0 / 54 sets</span>
           </div>
           <div id="weeklyMiniBars" class="grid grid-cols-7 gap-2 items-end h-16 pt-2">
             <!-- Injected via JS -->
           </div>
-          <div class="pt-2 border-t flex items-center justify-between text-xs text-secondary" style="border-color: var(--border-subtle);">
-            <span>Logged Sessions</span>
-            <span id="totalLoggedSessionsCount" class="font-mono font-semibold text-primary tabular-nums">0</span>
+          <div class="pt-3 border-t ios-separator flex items-center justify-between text-[13px]">
+            <span class="text-ios-secondary">Logged Sessions</span>
+            <span id="totalLoggedSessionsCount" class="font-semibold text-ios-label tabular-nums">0</span>
           </div>
         </section>
 
-        <!-- Recent History Preview -->
-        <section class="surface-card rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="font-display text-base font-bold text-primary">Recent Sessions</h2>
-            <button onclick="switchView('history')" class="text-xs font-semibold text-accent hover:underline whitespace-nowrap">View all</button>
+        <!-- Recent History Inset List -->
+        <section class="ios-card rounded-[24px] overflow-hidden">
+          <div class="px-5 py-4 border-b ios-separator flex items-center justify-between">
+            <h2 class="ios-title text-[17px] font-semibold text-ios-label">Recent Sessions</h2>
+            <button onclick="switchView('history')" class="text-[14px] font-medium text-ios-blue hover:opacity-80 whitespace-nowrap">See All</button>
           </div>
-          <div id="sidebarRecentHistory" class="space-y-2.5 text-xs">
+          <div id="sidebarRecentHistory" class="divide-y ios-separator text-[13px]">
             <!-- Injected via JS -->
           </div>
         </section>
@@ -448,70 +666,72 @@
       </aside>
     </div>
 
-    <!-- VIEW 2: WORKOUT HISTORY & PERSONAL BESTS -->
+    <!-- ====================================================
+         VIEW 2: WORKOUT HISTORY & PERSONAL BESTS
+         ==================================================== -->
     <div id="view-history" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
         <div>
-          <p class="text-xs font-medium text-secondary">Training Log &amp; Progressive Overload</p>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-primary mt-1">Workout History</h1>
+          <p class="text-[13px] font-medium text-ios-secondary">Training Log &amp; Progressive Overload</p>
+          <h1 class="ios-large-title text-[32px] sm:text-[36px] font-bold text-ios-label mt-0.5">History</h1>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="exportDataJson()" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold surface-card text-primary hover:border-emerald-500/40 whitespace-nowrap shrink-0 tap-scale">
+          <button onclick="exportDataJson()" class="min-h-[44px] px-4 rounded-full text-[14px] font-semibold ios-card text-ios-blue hover:opacity-80 whitespace-nowrap shrink-0 ios-tap">
             Export Backup
           </button>
-          <label class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-semibold surface-card text-secondary hover:text-primary flex items-center cursor-pointer whitespace-nowrap shrink-0 tap-scale">
+          <label class="min-h-[44px] px-4 rounded-full text-[14px] font-semibold ios-card text-ios-label hover:opacity-80 flex items-center cursor-pointer whitespace-nowrap shrink-0 ios-tap">
             Import Backup
             <input type="file" accept="application/json" onchange="importDataJson(event)" class="hidden" />
           </label>
         </div>
       </div>
 
-      <!-- KPI Summary Strip -->
+      <!-- iOS Health-Style Summary Grid -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="surface-card rounded-2xl p-4">
-          <div class="text-xs text-muted">Total Sessions</div>
-          <div id="histStatSessions" class="font-mono text-2xl font-bold text-primary tabular-nums mt-1">0</div>
+        <div class="ios-card rounded-[22px] p-4 sm:p-5">
+          <div class="text-[13px] font-medium text-ios-secondary">Sessions</div>
+          <div id="histStatSessions" class="text-[28px] font-bold text-ios-label tabular-nums mt-1">0</div>
         </div>
-        <div class="surface-card rounded-2xl p-4">
-          <div class="text-xs text-muted">Total Sets Logged</div>
-          <div id="histStatSets" class="font-mono text-2xl font-bold text-primary tabular-nums mt-1">0</div>
+        <div class="ios-card rounded-[22px] p-4 sm:p-5">
+          <div class="text-[13px] font-medium text-ios-secondary">Sets Logged</div>
+          <div id="histStatSets" class="text-[28px] font-bold text-ios-label tabular-nums mt-1">0</div>
         </div>
-        <div class="surface-card rounded-2xl p-4">
-          <div class="text-xs text-muted">Lifetime Volume</div>
-          <div class="font-mono text-2xl font-bold text-primary tabular-nums mt-1">
-            <span id="histStatVolume">0</span> <span class="text-sm font-normal text-secondary unit-label">kg</span>
+        <div class="ios-card rounded-[22px] p-4 sm:p-5">
+          <div class="text-[13px] font-medium text-ios-secondary">Lifetime Volume</div>
+          <div class="text-[28px] font-bold text-ios-label tabular-nums mt-1">
+            <span id="histStatVolume">0</span> <span class="text-[14px] font-medium text-ios-secondary unit-label">kg</span>
           </div>
         </div>
-        <div class="surface-card rounded-2xl p-4">
-          <div class="text-xs text-muted">Exercises with PR</div>
-          <div id="histStatPrs" class="font-mono text-2xl font-bold text-accent tabular-nums mt-1">0</div>
+        <div class="ios-card rounded-[22px] p-4 sm:p-5">
+          <div class="text-[13px] font-medium text-ios-secondary">Personal Bests</div>
+          <div id="histStatPrs" class="text-[28px] font-bold text-ios-green tabular-nums mt-1">0</div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Session Log Feed -->
         <section class="lg:col-span-8 space-y-3">
-          <h2 class="font-display text-lg font-bold text-primary">Completed Sessions</h2>
+          <h2 class="ios-title text-[20px] font-bold text-ios-label px-1">Completed Sessions</h2>
           <div id="historyListContainer" class="space-y-3">
             <!-- Injected via JS -->
           </div>
         </section>
 
-        <!-- Personal Records Board -->
         <section class="lg:col-span-4 space-y-3">
-          <h2 class="font-display text-lg font-bold text-primary">Personal Bests</h2>
-          <div id="prBoardContainer" class="surface-card rounded-2xl divide-y" style="border-color: var(--border-subtle);">
+          <h2 class="ios-title text-[20px] font-bold text-ios-label px-1">Top Lifts</h2>
+          <div id="prBoardContainer" class="ios-card rounded-[22px] divide-y ios-separator">
             <!-- Injected via JS -->
           </div>
         </section>
       </div>
     </div>
 
-    <!-- VIEW 3: FULL WEEKLY PLAN OVERVIEW -->
+    <!-- ====================================================
+         VIEW 3: WEEKLY PLAN OVERVIEW
+         ==================================================== -->
     <div id="view-plan" class="hidden space-y-6">
-      <div>
-        <p class="text-xs font-medium text-secondary">5 Training Days · 2 Recovery Days · 54 Weekly Working Sets</p>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-primary mt-1">Weekly Routine Overview</h1>
+      <div class="px-1">
+        <p class="text-[13px] font-medium text-ios-secondary">5 Training Days · 2 Recovery Days · 54 Weekly Sets</p>
+        <h1 class="ios-large-title text-[32px] sm:text-[36px] font-bold text-ios-label mt-0.5">Weekly Plan</h1>
       </div>
       <div id="weeklyPlanGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Injected via JS -->
@@ -520,35 +740,36 @@
 
   </div>
 
-  <!-- MOBILE COMPACT REST TIMER DOCK (< lg only, 56px tall to obey 15% mobile sticky cap) -->
-  <aside id="mobileTimerDock" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 px-3 border-t backdrop-blur-md flex items-center justify-between gap-2" style="background-color: var(--bg-header); border-color: var(--border-subtle); padding-bottom: env(safe-area-inset-bottom, 0px);">
-    <button onclick="openMobileTimerSheet()" class="flex items-center gap-2.5 min-h-[44px] pr-2 text-left tap-scale">
+  <!-- ====================================================
+       MOBILE FLOATING LIQUID GLASS LIVE ACTIVITY REST TIMER
+       (54px tall inside 15% mobile sticky cap)
+       ==================================================== -->
+  <aside id="mobileTimerDock" class="lg:hidden fixed bottom-3 left-3 right-3 z-40 h-[54px] px-2.5 rounded-full ios-glass-float flex items-center justify-between gap-2">
+    <button onclick="openMobileTimerSheet()" class="flex items-center gap-2.5 min-h-[44px] pl-1 pr-2 text-left ios-tap">
       <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
         <svg class="w-9 h-9 -rotate-90" viewBox="0 0 36 36">
-          <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="2.5" fill="transparent" style="color: var(--bg-surface-2);" />
-          <circle id="mobileTimerRing" cx="18" cy="18" r="15" stroke="currentColor" stroke-width="2.5" fill="transparent" stroke-dasharray="94.25" stroke-dashoffset="0" stroke-linecap="round" style="color: var(--accent); transition: stroke-dashoffset 250ms linear;" />
+          <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="2.75" fill="transparent" style="color: var(--ios-fill);" />
+          <circle id="mobileTimerRing" cx="18" cy="18" r="15" stroke="currentColor" stroke-width="2.75" fill="transparent" stroke-dasharray="94.25" stroke-dashoffset="0" stroke-linecap="round" style="color: var(--ios-green); transition: stroke-dashoffset 250ms linear;" />
         </svg>
-        <svg class="w-3.5 h-3.5 absolute text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3" />
+        <svg class="w-3.5 h-3.5 absolute text-ios-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2" />
         </svg>
       </div>
-      <div>
-        <div class="flex items-center gap-1.5">
-          <span id="mobileTimerDigits" class="font-mono text-sm font-bold tabular-nums text-primary">01:30</span>
-          <span aria-hidden="true" class="text-muted text-xs">·</span>
-          <span id="mobileTimerStatus" class="text-xs font-medium text-secondary">Rest</span>
-        </div>
+      <div class="flex items-baseline gap-1.5">
+        <span id="mobileTimerDigits" class="text-[16px] font-semibold tabular-nums text-ios-label">01:30</span>
+        <span aria-hidden="true" class="text-ios-tertiary text-xs">·</span>
+        <span id="mobileTimerStatus" class="text-[13px] font-medium text-ios-secondary">Ready</span>
       </div>
     </button>
 
     <div class="flex items-center gap-1.5 shrink-0">
-      <button onclick="adjustTimer(30)" class="min-h-[40px] px-2.5 rounded-xl font-mono text-xs font-semibold surface-inset text-secondary hover:text-primary tap-scale">
+      <button onclick="adjustTimer(30)" class="min-h-[38px] px-3 rounded-full text-[13px] font-semibold tabular-nums ios-fill text-ios-label ios-tap">
         +30s
       </button>
-      <button id="mobileTimerPlayBtn" onclick="toggleTimerRunning()" class="min-h-[40px] px-3.5 rounded-xl text-xs font-semibold btn-accent whitespace-nowrap tap-scale">
+      <button id="mobileTimerPlayBtn" onclick="toggleTimerRunning()" class="min-h-[38px] px-4 rounded-full text-[13px] font-semibold ios-btn-primary whitespace-nowrap ios-tap">
         Start
       </button>
-      <button onclick="openMobileTimerSheet()" aria-label="Timer options" title="Timer presets" class="min-w-[40px] min-h-[40px] rounded-xl surface-inset text-secondary hover:text-primary flex items-center justify-center tap-scale">
+      <button onclick="openMobileTimerSheet()" aria-label="Timer options" title="Timer presets" class="min-w-[38px] min-h-[38px] rounded-full ios-fill text-ios-secondary flex items-center justify-center ios-tap">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
         </svg>
@@ -556,113 +777,132 @@
     </div>
   </aside>
 
-  <!-- MOBILE TIMER BOTTOM SHEET (Presets & Auto-Rest Settings) -->
-  <div id="mobileTimerSheet" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end justify-center" onclick="if(event.target === this) closeMobileTimerSheet()">
-    <div class="w-full max-w-lg rounded-t-3xl surface-card p-5 pb-8 space-y-5 border-b-0">
-      <div class="w-10 h-1.5 rounded-full mx-auto" style="background-color: var(--border-strong);"></div>
-      <div class="flex items-center justify-between">
+  <!-- ====================================================
+       iOS BOTTOM SHEET: REST TIMER CONTROLS
+       ==================================================== -->
+  <div id="mobileTimerSheet" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-sm flex items-end justify-center" onclick="if(event.target === this) closeMobileTimerSheet()">
+    <div class="w-full max-w-lg rounded-t-[32px] ios-glass-float p-5 pb-8 space-y-5 border-b-0">
+      <div class="w-9 h-[5px] rounded-full mx-auto" style="background-color: var(--ios-fill-strong);"></div>
+
+      <div class="flex items-center justify-between px-1">
         <div>
-          <h3 class="font-display text-lg font-bold text-primary">Rest Timer</h3>
-          <p id="sheetTimerStatus" class="text-xs text-secondary">Select interval or adjust live countdown</p>
+          <h3 class="ios-title text-[20px] font-bold text-ios-label">Rest Timer</h3>
+          <p id="sheetTimerStatus" class="text-[13px] text-ios-secondary">Select interval or adjust countdown</p>
         </div>
-        <span id="sheetTimerDigits" class="font-mono text-2xl font-bold tabular-nums text-accent">01:30</span>
+        <span id="sheetTimerDigits" class="text-[30px] font-light tracking-tight tabular-nums text-ios-green">01:30</span>
       </div>
 
-      <div class="grid grid-cols-4 gap-2">
-        <button onclick="setTimerPreset(60)" data-preset="60" class="preset-btn min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary">60s</button>
-        <button onclick="setTimerPreset(90)" data-preset="90" class="preset-btn min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary">90s</button>
-        <button onclick="setTimerPreset(120)" data-preset="120" class="preset-btn min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary">2m</button>
-        <button onclick="setTimerPreset(180)" data-preset="180" class="preset-btn min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-secondary">3m</button>
+      <div class="p-[3px] rounded-[11px] ios-fill grid grid-cols-4 gap-0.5">
+        <button onclick="setTimerPreset(60)" data-preset="60" class="preset-btn min-h-[42px] rounded-[8.5px] text-[14px] font-semibold tabular-nums transition-all ios-tap">60s</button>
+        <button onclick="setTimerPreset(90)" data-preset="90" class="preset-btn min-h-[42px] rounded-[8.5px] text-[14px] font-semibold tabular-nums transition-all ios-tap">90s</button>
+        <button onclick="setTimerPreset(120)" data-preset="120" class="preset-btn min-h-[42px] rounded-[8.5px] text-[14px] font-semibold tabular-nums transition-all ios-tap">2m</button>
+        <button onclick="setTimerPreset(180)" data-preset="180" class="preset-btn min-h-[42px] rounded-[8.5px] text-[14px] font-semibold tabular-nums transition-all ios-tap">3m</button>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <button onclick="adjustTimer(-15)" class="min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-primary">−15s</button>
-        <button onclick="resetTimer()" class="min-h-[44px] rounded-xl text-xs font-semibold surface-inset text-secondary">Reset</button>
-        <button onclick="adjustTimer(30)" class="min-h-[44px] rounded-xl font-mono text-xs font-semibold surface-inset text-primary">+30s</button>
+      <div class="grid grid-cols-3 gap-2.5">
+        <button onclick="adjustTimer(-15)" class="min-h-[46px] rounded-full text-[15px] font-semibold tabular-nums ios-fill text-ios-label ios-tap">−15s</button>
+        <button onclick="resetTimer()" class="min-h-[46px] rounded-full text-[15px] font-semibold ios-fill text-ios-secondary ios-tap">Reset</button>
+        <button onclick="adjustTimer(30)" class="min-h-[46px] rounded-full text-[15px] font-semibold tabular-nums ios-fill text-ios-label ios-tap">+30s</button>
       </div>
 
-      <label class="flex items-center justify-between p-3.5 rounded-xl surface-inset cursor-pointer">
+      <div class="ios-card rounded-[18px] px-4 py-3.5 flex items-center justify-between gap-3">
         <div>
-          <div class="text-sm font-semibold text-primary">Auto-start after set</div>
-          <div class="text-xs text-secondary">Starts rest timer whenever you check off a set</div>
+          <div class="text-[15px] font-semibold text-ios-label">Auto-Start Rest</div>
+          <div class="text-[12px] text-ios-secondary">Starts timer automatically when checking off a set</div>
         </div>
-        <input id="mobileAutoRestCheckbox" type="checkbox" onchange="toggleAutoRest(this.checked)" class="w-5 h-5 rounded accent-emerald-500 cursor-pointer" />
-      </label>
+        <label class="ios-switch">
+          <input id="mobileAutoRestCheckbox" type="checkbox" onchange="toggleAutoRest(this.checked)" aria-label="Auto-start rest timer" />
+          <span class="ios-switch-track"><span class="ios-switch-thumb"></span></span>
+        </label>
+      </div>
 
-      <button onclick="closeMobileTimerSheet()" class="w-full min-h-[48px] rounded-xl text-sm font-semibold btn-accent tap-scale">
+      <button onclick="closeMobileTimerSheet()" class="w-full min-h-[50px] rounded-full text-[16px] font-semibold ios-btn-blue ios-tap">
         Done
       </button>
     </div>
   </div>
 
-  <!-- FINISH & LOG WORKOUT MODAL -->
-  <div id="finishModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeFinishModal()">
-    <div class="surface-card max-w-md w-full rounded-2xl p-6 space-y-5">
+  <!-- ====================================================
+       iOS MODAL SHEET: FINISH & LOG WORKOUT
+       ==================================================== -->
+  <div id="finishModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target === this) closeFinishModal()">
+    <div class="ios-glass-float max-w-md w-full rounded-t-[32px] sm:rounded-[28px] p-6 space-y-5">
+      <div class="w-9 h-[5px] rounded-full mx-auto sm:hidden" style="background-color: var(--ios-fill-strong);"></div>
       <div>
-        <p class="text-xs font-medium text-accent">Session Summary</p>
-        <h3 id="finishModalTitle" class="font-display text-xl font-bold text-primary mt-1">Finish Saturday Workout</h3>
-        <p class="text-xs text-secondary mt-1">Your weights and reps will be saved as next week's "Previous" baseline.</p>
+        <p class="text-[13px] font-semibold text-ios-green">Workout Summary</p>
+        <h3 id="finishModalTitle" class="ios-title text-[22px] font-bold text-ios-label mt-0.5">Finish Saturday</h3>
+        <p class="text-[13px] text-ios-secondary mt-1">Weights and reps become next week's Previous baseline.</p>
       </div>
 
-      <div class="grid grid-cols-3 gap-3 p-4 rounded-xl surface-inset text-center">
-        <div>
-          <div class="text-[11px] text-muted">Sets Done</div>
-          <div id="finishSetsStat" class="font-mono text-lg font-bold text-primary tabular-nums mt-0.5">0/11</div>
+      <div class="ios-card rounded-[18px] grid grid-cols-3 divide-x ios-separator text-center">
+        <div class="p-3.5">
+          <div class="text-[12px] text-ios-secondary">Sets</div>
+          <div id="finishSetsStat" class="text-[18px] font-bold text-ios-label tabular-nums mt-0.5">0/11</div>
         </div>
-        <div>
-          <div class="text-[11px] text-muted">Volume</div>
-          <div class="font-mono text-lg font-bold text-primary tabular-nums mt-0.5">
-            <span id="finishVolumeStat">0</span> <span class="text-xs font-normal text-secondary unit-label">kg</span>
+        <div class="p-3.5">
+          <div class="text-[12px] text-ios-secondary">Volume</div>
+          <div class="text-[18px] font-bold text-ios-label tabular-nums mt-0.5">
+            <span id="finishVolumeStat">0</span> <span class="text-[12px] font-medium text-ios-secondary unit-label">kg</span>
           </div>
         </div>
-        <div>
-          <div class="text-[11px] text-muted">Duration</div>
-          <div id="finishDurationStat" class="font-mono text-lg font-bold text-primary tabular-nums mt-0.5">00:00</div>
+        <div class="p-3.5">
+          <div class="text-[12px] text-ios-secondary">Duration</div>
+          <div id="finishDurationStat" class="text-[18px] font-bold text-ios-label tabular-nums mt-0.5">00:00</div>
         </div>
       </div>
 
-      <div id="finishPrCallout" class="hidden p-3.5 rounded-xl text-xs font-medium" style="background-color: var(--accent-soft); color: var(--accent);">
+      <div id="finishPrCallout" class="hidden p-3.5 rounded-[16px] text-[13px] font-medium" style="background-color: var(--ios-green-soft); color: var(--ios-green);">
         <!-- Populated if new PRs achieved -->
       </div>
 
-      <label class="flex items-center gap-2.5 text-xs text-secondary cursor-pointer select-none">
-        <input id="clearAfterLogCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
-        <span>Clear today's checkmarks after saving (keeps weight inputs ready)</span>
-      </label>
+      <div class="ios-card rounded-[18px] px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[14px] font-medium text-ios-label">Clear checkmarks after saving</div>
+          <div class="text-[12px] text-ios-secondary">Keeps your weight inputs ready for next week</div>
+        </div>
+        <label class="ios-switch">
+          <input id="clearAfterLogCheckbox" type="checkbox" checked aria-label="Clear checkmarks after saving" />
+          <span class="ios-switch-track"><span class="ios-switch-thumb"></span></span>
+        </label>
+      </div>
 
-      <div class="flex gap-2.5 pt-1">
-        <button onclick="closeFinishModal()" class="flex-1 min-h-[44px] rounded-xl surface-inset text-secondary hover:text-primary font-semibold text-sm tap-scale">
+      <div class="flex gap-3 pt-1">
+        <button onclick="closeFinishModal()" class="flex-1 min-h-[48px] rounded-full ios-fill text-ios-label font-semibold text-[15px] ios-tap">
           Cancel
         </button>
-        <button onclick="confirmFinishWorkout()" class="flex-1 min-h-[44px] rounded-xl btn-accent font-semibold text-sm tap-scale">
+        <button onclick="confirmFinishWorkout()" class="flex-1 min-h-[48px] rounded-full ios-btn-primary font-semibold text-[15px] ios-tap">
           Save Session
         </button>
       </div>
     </div>
   </div>
 
-  <!-- RESET DAY CONFIRMATION MODAL -->
-  <div id="resetModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeResetModal()">
-    <div class="surface-card max-w-sm w-full rounded-2xl p-6 space-y-4">
-      <div>
-        <h3 class="font-display text-lg font-bold text-primary">Reset Active Day?</h3>
-        <p class="text-xs text-secondary mt-1.5 leading-relaxed">
-          This clears all completed checkmarks and resets the elapsed stopwatch for <strong id="resetModalDayName" class="text-primary">Saturday</strong>. Logged history and previous baselines remain safe.
+  <!-- ====================================================
+       NATIVE iOS UIAlertController: RESET DAY
+       ==================================================== -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-6" onclick="if(event.target === this) closeResetModal()">
+    <div class="ios-glass-float max-w-[300px] w-full rounded-[24px] overflow-hidden text-center">
+      <div class="px-5 pt-5 pb-4">
+        <h3 class="ios-title text-[17px] font-semibold text-ios-label">Reset Active Day?</h3>
+        <p class="text-[13px] text-ios-secondary mt-1.5 leading-snug">
+          This clears completed checkmarks and resets the stopwatch for <strong id="resetModalDayName" class="text-ios-label font-semibold">Saturday</strong>. Logged history stays safe.
         </p>
       </div>
-      <div class="flex gap-2.5 pt-1">
-        <button onclick="closeResetModal()" class="flex-1 min-h-[44px] rounded-xl surface-inset text-secondary hover:text-primary font-semibold text-sm tap-scale">
+      <div class="border-t ios-separator grid grid-cols-2 divide-x ios-separator">
+        <button onclick="closeResetModal()" class="min-h-[46px] text-[16px] font-normal text-ios-blue hover:opacity-80 transition-opacity">
           Cancel
         </button>
-        <button onclick="confirmResetDay()" class="flex-1 min-h-[44px] rounded-xl font-semibold text-sm text-white tap-scale" style="background-color: var(--danger);">
-          Reset Day
+        <button onclick="confirmResetDay()" class="min-h-[46px] text-[16px] font-semibold text-ios-red hover:opacity-80 transition-opacity">
+          Reset
         </button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION REGION -->
-  <div id="toastContainer" aria-live="polite" class="fixed top-16 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-2"></div>
+  <!-- ====================================================
+       iOS DYNAMIC ISLAND STYLE NOTIFICATION BANNER
+       ==================================================== -->
+  <div id="toastContainer" aria-live="polite" class="fixed top-14 left-0 right-0 z-50 pointer-events-none flex flex-col items-center gap-2 px-4"></div>
 
   <script>
     // ====================================================
@@ -783,7 +1023,7 @@
     ];
 
     // ====================================================
-    // 2. STATE & PERSISTENCE (With v2 Migration)
+    // 2. STATE & PERSISTENCE (Preserves Existing Data)
     // ====================================================
     const STORAGE_KEY_V3 = 'irontrack_state_v3';
     const LEGACY_KEY_V2 = 'irontrack_progress_v2';
@@ -791,13 +1031,13 @@
 
     function defaultState() {
       return {
-        sets: {},        // { [dayId]: { [exIdx]: Array<{ done, weight, reps }> } }
-        notes: {},       // { [exerciseName]: string }
-        variants: {},    // { [`${dayId}_${exIdx}`]: number }
-        restChecks: {},  // { [dayId]: { [tipIdx]: boolean } }
-        previous: {},    // { [exerciseName]: Array<{ weight, reps }> }
-        prs: {},         // { [exerciseName]: { weight, reps, unit, date } }
-        history: [],     // Array<{ id, dateISO, dayId, dayName, type, durationSec, setsDone, totalSets, volume, unit, exercises }>
+        sets: {},
+        notes: {},
+        variants: {},
+        restChecks: {},
+        previous: {},
+        prs: {},
+        history: [],
         prefs: {
           unit: 'kg',
           sound: localStorage.getItem(LEGACY_SOUND_KEY) !== 'false',
@@ -820,7 +1060,6 @@
             prefs: { ...base.prefs, ...(parsed.prefs || {}) }
           };
         }
-        // Migrate legacy v2 boolean set checks cleanly
         const legacyRaw = localStorage.getItem(LEGACY_KEY_V2);
         if (legacyRaw) {
           const legacy = JSON.parse(legacyRaw);
@@ -849,8 +1088,8 @@
     let appState = loadAppState();
     const todayDayIndex = getTodayDayIndex();
     let activeDayIndex = todayDayIndex;
-    let activeView = 'workout'; // 'workout' | 'history' | 'plan'
-    let expandedNotes = {}; // { [`${dayId}_${exIdx}`]: boolean }
+    let activeView = 'workout';
+    let expandedNotes = {};
 
     // Session Stopwatch State
     let sessionSeconds = 0;
@@ -865,10 +1104,10 @@
     let timerFinished = false;
 
     function getTodayDayIndex() {
-      const d = new Date().getDay(); // 0=Sun..6=Sat
-      if (d === 6) return 0; // Saturday
-      if (d === 0) return 1; // Sunday
-      return d + 1;          // Mon(1)->2 ... Fri(5)->6
+      const d = new Date().getDay();
+      if (d === 6) return 0;
+      if (d === 0) return 1;
+      return d + 1;
     }
 
     function saveState() {
@@ -933,9 +1172,9 @@
           osc.stop(start + dur);
         };
         const now = ctx.currentTime;
-        playTone(587.33, now, 0.22);        // D5
-        playTone(880.00, now + 0.14, 0.35); // A5
-        playTone(1174.66, now + 0.30, 0.45);// D6
+        playTone(587.33, now, 0.22);
+        playTone(880.00, now + 0.14, 0.35);
+        playTone(1174.66, now + 0.30, 0.45);
       } catch (e) {
         console.warn('Audio playback unavailable', e);
       }
@@ -943,12 +1182,12 @@
 
     function hapticTick() {
       if (navigator.vibrate) {
-        try { navigator.vibrate(20); } catch (_) {}
+        try { navigator.vibrate(18); } catch (_) {}
       }
     }
 
     // ====================================================
-    // 4. PREFERENCES (Theme, Sound, Unit, Auto-Rest)
+    // 4. PREFERENCES
     // ====================================================
     function applyTheme() {
       const isDark = appState.prefs.theme !== 'light';
@@ -956,7 +1195,7 @@
       document.getElementById('themeIconSun').classList.toggle('hidden', !isDark);
       document.getElementById('themeIconMoon').classList.toggle('hidden', isDark);
       const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', isDark ? '#090b0e' : '#f3f5f8');
+      if (meta) meta.setAttribute('content', isDark ? '#000000' : '#f2f2f7');
     }
 
     function toggleTheme() {
@@ -989,7 +1228,7 @@
       syncUnitLabels();
       renderActiveDayContent();
       if (activeView === 'history') renderHistoryView();
-      showToast(`Switched units to ${appState.prefs.unit}`);
+      showToast(`Units set to ${appState.prefs.unit.toUpperCase()}`);
     }
 
     function syncUnitLabels() {
@@ -1005,10 +1244,13 @@
     }
 
     function syncAutoRestCheckboxes() {
+      const enabled = !!appState.prefs.autoRest;
       const d = document.getElementById('autoRestCheckbox');
       const m = document.getElementById('mobileAutoRestCheckbox');
-      if (d) d.checked = !!appState.prefs.autoRest;
-      if (m) m.checked = !!appState.prefs.autoRest;
+      const lbl = document.getElementById('desktopAutoLabel');
+      if (d) d.checked = enabled;
+      if (m) m.checked = enabled;
+      if (lbl) lbl.textContent = enabled ? 'On' : 'Off';
     }
 
     // ====================================================
@@ -1020,24 +1262,22 @@
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
       });
 
-      // Update desktop nav styles
       document.querySelectorAll('.nav-link').forEach(btn => {
         const isCurrent = btn.getAttribute('data-nav-view') === view;
-        btn.classList.toggle('text-primary', isCurrent);
-        btn.classList.toggle('text-secondary', !isCurrent);
-        btn.style.borderColor = isCurrent ? 'var(--accent)' : 'transparent';
+        btn.classList.toggle('text-ios-label', isCurrent);
+        btn.classList.toggle('text-ios-secondary', !isCurrent);
+        btn.style.borderColor = isCurrent ? 'var(--ios-green)' : 'transparent';
       });
 
-      // Update mobile segmented control styles
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         const isCurrent = btn.getAttribute('data-mobile-nav') === view;
         if (isCurrent) {
-          btn.style.backgroundColor = 'var(--bg-surface)';
-          btn.style.color = 'var(--text-primary)';
-          btn.style.boxShadow = '0 1px 2px rgba(0,0,0,0.08)';
+          btn.style.backgroundColor = 'var(--ios-surface-elevated)';
+          btn.style.color = 'var(--ios-label)';
+          btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.14)';
         } else {
           btn.style.backgroundColor = 'transparent';
-          btn.style.color = 'var(--text-secondary)';
+          btn.style.color = 'var(--ios-label-secondary)';
           btn.style.boxShadow = 'none';
         }
       });
@@ -1052,7 +1292,7 @@
     }
 
     // ====================================================
-    // 6. DAY STATS & PROGRESS CALCULATIONS
+    // 6. DAY STATS & CALCULATIONS
     // ====================================================
     function getDayStats(day) {
       if (day.isRest) {
@@ -1091,7 +1331,7 @@
     }
 
     // ====================================================
-    // 7. RENDER: DAY TABS & WORKOUT VIEW
+    // 7. RENDER: iOS CALENDAR DAY STRIP & WORKOUT CARDS
     // ====================================================
     function renderDayTabs() {
       const container = document.getElementById('dayTabsContainer');
@@ -1101,31 +1341,33 @@
         const isActive = idx === activeDayIndex;
         const isToday = idx === todayDayIndex;
         const stats = getDayStats(day);
+        const accentColor = day.isRest ? 'var(--ios-blue)' : 'var(--ios-green)';
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => selectDay(idx);
-        btn.className = 'min-h-[60px] rounded-xl px-1 py-2 flex flex-col items-center justify-center gap-0.5 transition-all tap-scale relative';
+        btn.className = 'min-h-[58px] rounded-[14px] px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 transition-all ios-tap';
 
         if (isActive) {
-          btn.style.backgroundColor = 'var(--bg-surface)';
-          btn.style.border = `1.5px solid ${day.isRest ? 'var(--rest)' : 'var(--accent)'}`;
-          btn.style.color = 'var(--text-primary)';
+          btn.style.backgroundColor = day.isRest ? 'var(--ios-blue)' : 'var(--ios-green)';
+          btn.style.color = day.isRest ? '#ffffff' : 'var(--ios-green-ink)';
         } else {
-          btn.style.backgroundColor = 'var(--bg-surface-2)';
-          btn.style.border = '1px solid transparent';
-          btn.style.color = 'var(--text-secondary)';
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--ios-label)';
         }
 
-        const accentColor = day.isRest ? 'var(--rest)' : 'var(--accent)';
+        const subColor = isActive
+          ? (day.isRest ? 'rgba(255,255,255,0.88)' : 'rgba(3,26,9,0.78)')
+          : (stats.isComplete ? accentColor : 'var(--ios-label-tertiary)');
+
         const completionMark = stats.isComplete
-          ? `<svg class="w-3.5 h-3.5 mt-0.5" style="color:${accentColor}" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
-          : `<span class="text-[10px] font-medium truncate max-w-full" style="color:${isActive ? accentColor : 'var(--text-muted)'}">${day.shortSplit}</span>`;
+          ? `<svg class="w-3.5 h-3.5 mt-0.5" style="color:${isActive ? 'currentColor' : accentColor}" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+          : `<span class="text-[10px] font-semibold truncate max-w-full" style="color:${subColor}">${day.shortSplit}</span>`;
 
         btn.innerHTML = `
-          <span class="font-mono text-[11px] font-bold tracking-wide ${isActive ? 'text-primary' : 'text-secondary'}">${day.shortName}</span>
+          <span class="text-[11px] font-bold tracking-tight tabular-nums">${day.shortName}</span>
           ${completionMark}
-          ${isToday ? `<span class="w-4 h-0.5 rounded-full mt-0.5" style="background-color:${accentColor}"></span>` : '<span class="w-4 h-0.5 mt-0.5"></span>'}
+          ${isToday ? `<span class="w-3.5 h-[2px] rounded-full mt-0.5" style="background-color:${isActive ? 'currentColor' : accentColor}"></span>` : '<span class="w-3.5 h-[2px] mt-0.5"></span>'}
         `;
         container.appendChild(btn);
       });
@@ -1146,24 +1388,30 @@
       document.getElementById('todayIndicatorText').classList.toggle('hidden', activeDayIndex !== todayDayIndex);
       document.getElementById('dayWorkoutTitle').textContent = day.name;
 
-      const metricsRow = document.getElementById('workoutMetricsRow');
-      const actionRow = document.getElementById('workoutActionRow');
-      const progressBar = document.getElementById('dayProgressBar');
-
       const pct = stats.totalSets > 0 ? Math.round((stats.setsDone / stats.totalSets) * 100) : 0;
+      const accentColor = day.isRest ? 'var(--ios-blue)' : 'var(--ios-green)';
+
+      // Header Activity Ring
+      const ring = document.getElementById('headerActivityRing');
+      if (ring) {
+        ring.style.strokeDashoffset = (119.38 * (1 - pct / 100)).toFixed(2);
+        ring.style.color = accentColor;
+      }
+      document.getElementById('headerRingPct').textContent = `${pct}%`;
+
+      const summaryCard = document.getElementById('sessionSummaryCard');
+      const progressBar = document.getElementById('dayProgressBar');
       progressBar.style.width = `${pct}%`;
-      progressBar.style.backgroundColor = day.isRest ? 'var(--rest)' : 'var(--accent)';
+      progressBar.style.backgroundColor = accentColor;
 
       const mainArea = document.getElementById('mainContentArea');
       mainArea.innerHTML = '';
 
       if (day.isRest) {
-        metricsRow.classList.add('hidden');
-        actionRow.classList.add('hidden');
+        summaryCard.classList.add('hidden');
         renderRestDayView(day, mainArea);
       } else {
-        metricsRow.classList.remove('hidden');
-        actionRow.classList.remove('hidden');
+        summaryCard.classList.remove('hidden');
         document.getElementById('completedSetsRatio').textContent = stats.setsDone;
         document.getElementById('totalSetsCount').textContent = stats.totalSets;
         document.getElementById('sessionVolumeVal').textContent = stats.volume.toLocaleString();
@@ -1184,44 +1432,44 @@
       const checklistHtml = day.restTips.map((tip, idx) => {
         const isChecked = !!checks[idx];
         return `
-          <button type="button" onclick="toggleRestTip('${day.id}', ${idx})" class="w-full text-left p-4 flex items-start gap-3.5 transition-colors hover:opacity-95 tap-scale">
-            <span class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors" style="${isChecked ? 'background-color: var(--rest); color: #041520;' : 'background-color: var(--bg-surface-2); border: 1px solid var(--border-strong);'}">
+          <button type="button" onclick="toggleRestTip('${day.id}', ${idx})" class="w-full text-left p-4 flex items-center gap-3.5 transition-colors hover:opacity-90 ios-tap">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors" style="${isChecked ? 'background-color: var(--ios-blue); color: #ffffff;' : 'border: 1.75px solid var(--ios-label-tertiary);'}">
               ${isChecked ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
             </span>
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold ${isChecked ? 'line-through text-muted' : 'text-primary'}">${tip.title}</div>
-              <p class="text-xs text-secondary mt-0.5 leading-relaxed">${tip.desc}</p>
+              <div class="text-[15px] font-semibold ${isChecked ? 'line-through text-ios-tertiary' : 'text-ios-label'}">${tip.title}</div>
+              <p class="text-[13px] text-ios-secondary mt-0.5 leading-snug">${tip.desc}</p>
             </div>
           </button>
         `;
       }).join('');
 
       wrapper.innerHTML = `
-        <div class="surface-card rounded-2xl overflow-hidden">
-          <div class="p-5 border-b flex items-center justify-between gap-4" style="border-color: var(--border-subtle);">
+        <div class="ios-card rounded-[22px] overflow-hidden">
+          <div class="px-5 py-4 border-b ios-separator flex items-center justify-between gap-4">
             <div>
-              <h2 class="font-display text-lg font-bold text-primary">Recovery Checklist</h2>
-              <p class="text-xs text-secondary mt-0.5">Muscles adapt while you recover. Check off today's recovery habits.</p>
+              <h2 class="ios-title text-[17px] font-semibold text-ios-label">Recovery Checklist</h2>
+              <p class="text-[13px] text-ios-secondary mt-0.5">Muscles adapt while you recover.</p>
             </div>
-            <span class="font-mono text-xs font-semibold tabular-nums text-rest whitespace-nowrap">
+            <span class="text-[14px] font-semibold tabular-nums text-ios-blue whitespace-nowrap">
               ${day.restTips.filter((_, i) => !!checks[i]).length} / ${day.restTips.length}
             </span>
           </div>
-          <div class="divide-y" style="border-color: var(--border-subtle);">
+          <div class="divide-y ios-separator">
             ${checklistHtml}
           </div>
         </div>
 
-        <div class="surface-card rounded-2xl p-5 flex items-center justify-between gap-4">
+        <button type="button" onclick="selectDay(${(activeDayIndex + 1) % ROUTINE_DATA.length})" class="w-full text-left ios-card rounded-[22px] p-4 sm:p-5 flex items-center justify-between gap-4 ios-tap">
           <div class="min-w-0">
-            <div class="text-xs font-medium text-muted">Up Next · ${nextDay.name}</div>
-            <div class="font-display text-base font-bold text-primary mt-0.5">${nextDay.type}</div>
-            <div class="text-xs text-secondary mt-0.5 truncate">${nextDay.exercises ? nextDay.exercises.map(e => e.name).join(' · ') : nextDay.focus}</div>
+            <div class="text-[12px] font-medium text-ios-secondary">Up Next · ${nextDay.name}</div>
+            <div class="ios-title text-[17px] font-semibold text-ios-label mt-0.5">${nextDay.type}</div>
+            <div class="text-[13px] text-ios-secondary mt-0.5 truncate">${nextDay.exercises ? nextDay.exercises.map(e => e.name).join(' · ') : nextDay.focus}</div>
           </div>
-          <button onclick="selectDay(${(activeDayIndex + 1) % ROUTINE_DATA.length})" class="min-h-[44px] px-4 rounded-xl text-xs font-semibold surface-inset text-primary whitespace-nowrap shrink-0 tap-scale">
-            Preview
-          </button>
-        </div>
+          <svg class="w-5 h-5 text-ios-tertiary shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       `;
       container.appendChild(wrapper);
     }
@@ -1250,19 +1498,19 @@
         const allDone = sets.length > 0 && completedInExercise === sets.length;
 
         const card = document.createElement('article');
-        card.className = 'surface-card rounded-2xl p-4 sm:p-5 space-y-4 transition-colors';
+        card.className = 'ios-card rounded-[22px] overflow-hidden transition-colors';
         if (allDone) {
-          card.style.borderColor = 'var(--accent)';
+          card.style.borderColor = 'var(--ios-green)';
         }
 
-        // Optional variant switcher (e.g. Rope Pushdown vs Dumbbell Curl on Thursday)
+        // iOS Segmented Variant Switcher (e.g., Rope Pushdown vs Dumbbell Curl)
         let variantHtml = '';
         if (exercise.variants && exercise.variants.length > 1) {
           const selectedVar = appState.variants[noteKey] || 0;
           variantHtml = `
-            <div class="inline-flex p-1 rounded-xl surface-inset gap-1 mt-2" role="group" aria-label="Choose exercise variant">
+            <div class="inline-flex p-[3px] rounded-[10px] ios-fill gap-0.5 mt-2.5" role="group" aria-label="Choose exercise variant">
               ${exercise.variants.map((v, vIdx) => `
-                <button type="button" onclick="selectExerciseVariant('${day.id}', ${exIdx}, ${vIdx})" class="min-h-[36px] px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors" style="${selectedVar === vIdx ? 'background-color: var(--bg-surface); color: var(--text-primary);' : 'color: var(--text-secondary);'}">
+                <button type="button" onclick="selectExerciseVariant('${day.id}', ${exIdx}, ${vIdx})" class="min-h-[34px] px-3 rounded-[8px] text-[13px] font-semibold whitespace-nowrap transition-all" style="${selectedVar === vIdx ? 'background-color: var(--ios-surface-elevated); color: var(--ios-label); box-shadow: 0 1px 2px rgba(0,0,0,0.12);' : 'color: var(--ios-label-secondary);'}">
                   ${v}
                 </button>
               `).join('')}
@@ -1271,7 +1519,7 @@
         }
 
         const prMeta = pr
-          ? `<span aria-hidden="true" class="text-muted">·</span><span class="font-mono text-accent font-semibold tabular-nums">Best ${pr.weight}${pr.unit || unit}×${pr.reps}</span>`
+          ? `<span aria-hidden="true" class="text-ios-tertiary">·</span><span class="text-ios-green font-semibold tabular-nums">Best ${pr.weight}${pr.unit || unit}×${pr.reps}</span>`
           : '';
 
         const rowsHtml = sets.map((setObj, sIdx) => {
@@ -1281,19 +1529,19 @@
             : '—';
 
           return `
-            <div class="grid grid-cols-12 items-center gap-2 py-1.5" style="${setObj.done ? 'opacity: 0.92;' : ''}">
-              <!-- Set Number -->
-              <div class="col-span-2 sm:col-span-1 font-mono text-xs font-bold tabular-nums text-center text-secondary">
+            <div class="grid grid-cols-12 items-center gap-2 px-4 py-2 transition-colors" style="${setObj.done ? 'background-color: var(--ios-green-soft);' : ''}">
+              <!-- Set Index -->
+              <div class="col-span-2 sm:col-span-1 text-[14px] font-semibold tabular-nums text-center text-ios-secondary">
                 ${sIdx + 1}
               </div>
 
-              <!-- Previous Baseline (Tap to auto-fill) -->
+              <!-- Previous Baseline -->
               <div class="col-span-3 sm:col-span-3 text-center">
                 ${prev && prev.weight ? `
-                  <button type="button" onclick="applyPreviousSet('${day.id}', ${exIdx}, ${sIdx})" title="Tap to fill previous weight & reps" class="min-h-[36px] px-2 rounded-lg font-mono text-xs tabular-nums text-secondary hover:text-primary hover:underline transition-colors">
+                  <button type="button" onclick="applyPreviousSet('${day.id}', ${exIdx}, ${sIdx})" title="Tap to fill previous weight & reps" class="min-h-[38px] px-2 rounded-lg text-[13px] font-medium tabular-nums text-ios-blue hover:opacity-80 transition-opacity">
                     ${prevLabel}
                   </button>
-                ` : `<span class="font-mono text-xs text-muted">${prevLabel}</span>`}
+                ` : `<span class="text-[13px] tabular-nums text-ios-tertiary">${prevLabel}</span>`}
               </div>
 
               <!-- Weight Input -->
@@ -1307,7 +1555,7 @@
                   placeholder="${prev && prev.weight ? prev.weight : '0'}"
                   value="${escapeHtml(setObj.weight)}"
                   oninput="updateSetField('${day.id}', ${exIdx}, ${sIdx}, 'weight', this.value)"
-                  class="input-field w-full h-11 rounded-xl px-2 text-center font-mono text-sm font-semibold tabular-nums"
+                  class="ios-input w-full h-10 rounded-[10px] px-2 text-center text-[16px] font-semibold tabular-nums"
                 />
               </div>
 
@@ -1321,24 +1569,25 @@
                   placeholder="${exercise.reps}"
                   value="${escapeHtml(setObj.reps)}"
                   oninput="updateSetField('${day.id}', ${exIdx}, ${sIdx}, 'reps', this.value)"
-                  class="input-field w-full h-11 rounded-xl px-2 text-center font-mono text-sm font-semibold tabular-nums"
+                  class="ios-input w-full h-10 rounded-[10px] px-2 text-center text-[16px] font-semibold tabular-nums"
                 />
               </div>
 
-              <!-- Complete Set Button (44px+ hitbox) -->
+              <!-- iOS Circular Checkmark Button (44px accessible hitbox) -->
               <div class="col-span-2 sm:col-span-2 flex justify-end">
                 <button
                   type="button"
                   onclick="toggleSetDone('${day.id}', ${exIdx}, ${sIdx}, ${exercise.defaultRest || 90})"
                   aria-label="Mark set ${sIdx + 1} ${setObj.done ? 'incomplete' : 'complete'}"
-                  class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors tap-scale"
-                  style="${setObj.done
-                    ? 'background-color: var(--accent); color: var(--accent-ink);'
-                    : 'background-color: var(--bg-surface-2); color: var(--text-secondary); border: 1px solid var(--border-subtle);'}"
+                  class="w-11 h-11 flex items-center justify-center ios-tap"
                 >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="${setObj.done ? '3' : '2'}" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center transition-colors" style="${setObj.done
+                    ? 'background-color: var(--ios-green); color: var(--ios-green-ink);'
+                    : 'background-color: var(--ios-fill); color: var(--ios-label-secondary);'}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="${setObj.done ? '3' : '2'}" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
                 </button>
               </div>
             </div>
@@ -1347,31 +1596,27 @@
 
         card.innerHTML = `
           <!-- Exercise Card Header -->
-          <div class="flex items-start justify-between gap-3">
+          <div class="px-4 sm:px-5 pt-4 pb-3 flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-baseline gap-2">
-                <span class="font-mono text-xs font-semibold text-muted tabular-nums">0${exIdx + 1}.</span>
-                <h2 class="font-display text-base sm:text-lg font-bold text-primary leading-snug">${escapeHtml(activeName)}</h2>
-              </div>
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-secondary mt-1">
-                <span class="font-mono tabular-nums">${sets.length} sets × ${exercise.reps} reps</span>
-                <span aria-hidden="true" class="text-muted">·</span>
-                <span class="font-mono tabular-nums ${allDone ? 'text-accent font-semibold' : ''}">${completedInExercise}/${sets.length} done</span>
+              <h2 class="ios-title text-[17px] font-semibold text-ios-label leading-snug">${escapeHtml(activeName)}</h2>
+              <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[13px] text-ios-secondary mt-0.5">
+                <span class="tabular-nums">${sets.length} sets × ${exercise.reps} reps</span>
+                <span aria-hidden="true" class="text-ios-tertiary">·</span>
+                <span class="tabular-nums ${allDone ? 'text-ios-green font-semibold' : ''}">${completedInExercise}/${sets.length} done</span>
                 ${prMeta}
               </div>
               ${variantHtml}
             </div>
 
-            <div class="flex items-center gap-1 shrink-0">
+            <div class="flex items-center gap-1 shrink-0 -mr-1.5 -mt-1">
               <button
                 type="button"
                 onclick="toggleExerciseNote('${day.id}', ${exIdx})"
                 title="Exercise cue or machine note"
                 aria-label="Toggle note for ${escapeHtml(activeName)}"
-                class="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center transition-colors tap-scale ${noteText ? 'text-accent' : 'text-secondary hover:text-primary'}"
-                style="background-color: ${noteText || isNoteOpen ? 'var(--accent-soft)' : 'var(--bg-surface-2)'};"
+                class="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center transition-colors ios-tap ${noteText || isNoteOpen ? 'text-ios-blue' : 'text-ios-secondary hover:text-ios-label'}"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                 </svg>
               </button>
@@ -1380,52 +1625,52 @@
                 onclick="startRestTimer(${exercise.defaultRest || 90})"
                 title="Start ${exercise.defaultRest || 90}s rest timer"
                 aria-label="Start ${exercise.defaultRest || 90} second rest timer"
-                class="min-w-[44px] min-h-[44px] rounded-xl surface-inset text-secondary hover:text-accent flex items-center justify-center transition-colors tap-scale"
+                class="min-w-[44px] min-h-[44px] rounded-full text-ios-blue hover:opacity-80 flex items-center justify-center transition-opacity ios-tap"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </button>
             </div>
           </div>
 
-          <!-- Expandable Persistent Machine / Form Note -->
+          <!-- Optional Note -->
           ${isNoteOpen ? `
-            <div>
+            <div class="px-4 sm:px-5 pb-3">
               <input
                 type="text"
-                placeholder="Add seat height, grip width, or form cue..."
+                placeholder="Add seat height, grip width, or cue..."
                 value="${escapeHtml(noteText)}"
                 oninput="updateExerciseNote('${escapeAttr(activeName)}', this.value)"
-                class="input-field w-full h-10 rounded-xl px-3 text-xs"
+                class="ios-input w-full h-10 rounded-[12px] px-3.5 text-[14px]"
               />
             </div>
-          ` : (noteText ? `<p class="text-xs text-secondary px-3 py-2 rounded-xl surface-inset">${escapeHtml(noteText)}</p>` : '')}
+          ` : (noteText ? `<div class="px-4 sm:px-5 pb-3"><p class="text-[13px] text-ios-secondary px-3.5 py-2 rounded-[12px] ios-fill-secondary">${escapeHtml(noteText)}</p></div>` : '')}
 
-          <!-- Set Logging Table -->
-          <div class="pt-1">
-            <div class="grid grid-cols-12 gap-2 pb-1.5 text-[11px] font-medium text-muted border-b" style="border-color: var(--border-subtle);">
-              <div class="col-span-2 sm:col-span-1 text-center">Set</div>
-              <div class="col-span-3 sm:col-span-3 text-center">Prev</div>
-              <div class="col-span-3 sm:col-span-3 text-center">${unit.toUpperCase()}</div>
-              <div class="col-span-2 sm:col-span-3 text-center">Reps</div>
-              <div class="col-span-2 sm:col-span-2 text-right pr-2">Done</div>
-            </div>
-            <div class="pt-1.5 space-y-0.5">
-              ${rowsHtml}
-            </div>
+          <!-- Set Table Header -->
+          <div class="grid grid-cols-12 gap-2 px-4 py-1.5 text-[11px] font-semibold text-ios-tertiary border-y ios-separator">
+            <div class="col-span-2 sm:col-span-1 text-center">Set</div>
+            <div class="col-span-3 sm:col-span-3 text-center">Prev</div>
+            <div class="col-span-3 sm:col-span-3 text-center">${unit.toUpperCase()}</div>
+            <div class="col-span-2 sm:col-span-3 text-center">Reps</div>
+            <div class="col-span-2 sm:col-span-2 text-right pr-3">Done</div>
           </div>
 
-          <!-- Card Footer: Add / Remove Extra Set -->
-          <div class="pt-2 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
-            <button type="button" onclick="addExtraSet('${day.id}', ${exIdx})" class="min-h-[38px] px-2.5 rounded-lg text-xs font-semibold text-secondary hover:text-primary transition-colors">
+          <!-- Set Rows with Hairline Dividers -->
+          <div class="divide-y ios-separator">
+            ${rowsHtml}
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-4 py-2 border-t ios-separator flex items-center justify-between">
+            <button type="button" onclick="addExtraSet('${day.id}', ${exIdx})" class="min-h-[38px] px-2 text-[14px] font-medium text-ios-blue hover:opacity-80 transition-opacity">
               + Add Set
             </button>
             ${sets.length > exercise.sets ? `
-              <button type="button" onclick="removeLastSet('${day.id}', ${exIdx})" class="min-h-[38px] px-2.5 rounded-lg text-xs font-medium text-muted hover:text-danger transition-colors">
-                Remove Extra
+              <button type="button" onclick="removeLastSet('${day.id}', ${exIdx})" class="min-h-[38px] px-2 text-[14px] font-medium text-ios-red hover:opacity-80 transition-opacity">
+                Remove Set
               </button>
-            ` : `<span class="text-[11px] text-muted font-mono tabular-nums">Rest ${exercise.defaultRest || 90}s</span>`}
+            ` : `<span class="text-[12px] text-ios-tertiary tabular-nums">Rest ${exercise.defaultRest || 90}s</span>`}
           </div>
         `;
 
@@ -1470,7 +1715,6 @@
       const nextDone = !target.done;
       target.done = nextDone;
 
-      // Auto-fill weight from previous set in same exercise (or last session) if left blank on check
       if (nextDone && !target.weight) {
         if (setIdx > 0 && sets[setIdx - 1].weight) {
           target.weight = sets[setIdx - 1].weight;
@@ -1547,6 +1791,9 @@
       document.getElementById('finishWorkoutBtn').disabled = stats.setsDone === 0;
       const pct = stats.totalSets > 0 ? Math.round((stats.setsDone / stats.totalSets) * 100) : 0;
       document.getElementById('dayProgressBar').style.width = `${pct}%`;
+      const ring = document.getElementById('headerActivityRing');
+      if (ring) ring.style.strokeDashoffset = (119.38 * (1 - pct / 100)).toFixed(2);
+      document.getElementById('headerRingPct').textContent = `${pct}%`;
     }
 
     // ====================================================
@@ -1564,15 +1811,15 @@
           weekDone += stats.setsDone;
           weekTotal += stats.totalSets;
         }
-        const pct = stats.totalSets > 0 ? Math.max(12, Math.round((stats.setsDone / stats.totalSets) * 100)) : 12;
+        const pct = stats.totalSets > 0 ? Math.max(14, Math.round((stats.setsDone / stats.totalSets) * 100)) : 14;
         const barColor = day.isRest
-          ? (stats.setsDone > 0 ? 'var(--rest)' : 'var(--bg-surface-2)')
-          : (stats.setsDone > 0 ? 'var(--accent)' : 'var(--bg-surface-2)');
+          ? (stats.setsDone > 0 ? 'var(--ios-blue)' : 'var(--ios-fill)')
+          : (stats.setsDone > 0 ? 'var(--ios-green)' : 'var(--ios-fill)');
 
         return `
-          <button type="button" onclick="selectDay(${idx})" title="${day.name}: ${stats.setsDone}/${stats.totalSets}" class="flex flex-col items-center gap-1.5 h-full justify-end group">
-            <div class="w-full rounded-md transition-all" style="height: ${pct}%; background-color: ${barColor};"></div>
-            <span class="font-mono text-[10px] ${idx === activeDayIndex ? 'text-primary font-bold' : 'text-muted'}">${day.shortName.slice(0, 2)}</span>
+          <button type="button" onclick="selectDay(${idx})" title="${day.name}: ${stats.setsDone}/${stats.totalSets}" class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-full transition-all" style="height: ${pct}%; background-color: ${barColor};"></div>
+            <span class="text-[11px] tabular-nums ${idx === activeDayIndex ? 'text-ios-label font-bold' : 'text-ios-tertiary font-medium'}">${day.shortName.slice(0, 2)}</span>
           </button>
         `;
       }).join('');
@@ -1582,15 +1829,15 @@
 
       const recentEl = document.getElementById('sidebarRecentHistory');
       if (appState.history.length === 0) {
-        recentEl.innerHTML = `<p class="text-muted leading-relaxed">Complete sets and tap "Finish &amp; Log Session" to start building your training history.</p>`;
+        recentEl.innerHTML = `<div class="p-5 text-[13px] text-ios-secondary leading-relaxed">Finish a workout to start logging progressive overload history.</div>`;
       } else {
         recentEl.innerHTML = appState.history.slice(0, 3).map(item => `
-          <div class="p-3 rounded-xl surface-inset flex items-center justify-between gap-2">
+          <div class="px-5 py-3.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="font-semibold text-primary truncate">${escapeHtml(item.dayName)} · ${escapeHtml(item.type)}</div>
-              <div class="text-[11px] text-muted mt-0.5">${formatShortDate(item.dateISO)} · ${item.setsDone} sets</div>
+              <div class="font-semibold text-ios-label truncate">${escapeHtml(item.dayName)} · ${escapeHtml(item.type)}</div>
+              <div class="text-[12px] text-ios-secondary mt-0.5">${formatShortDate(item.dateISO)} · ${item.setsDone} sets</div>
             </div>
-            <div class="font-mono font-semibold text-accent tabular-nums shrink-0">
+            <div class="font-semibold text-ios-green tabular-nums shrink-0">
               ${item.volume > 0 ? `${item.volume.toLocaleString()} ${item.unit}` : formatClockMMSS(item.durationSec)}
             </div>
           </div>
@@ -1638,7 +1885,7 @@
     }
 
     // ====================================================
-    // 11. REST TIMER (Synced Desktop + Mobile Dock + Sheet)
+    // 11. REST TIMER (Synced Desktop + Mobile Live Pill + Sheet)
     // ====================================================
     function formatClockMMSS(sec) {
       const clamped = Math.max(0, Math.floor(sec));
@@ -1652,9 +1899,9 @@
       const targetFmt = formatClockMMSS(timerTotalSeconds);
       const frac = timerTotalSeconds > 0 ? timerRemainingSeconds / timerTotalSeconds : 0;
 
-      // Desktop ring (r=62 => C = 389.56)
+      // Desktop ring (r=68 => C = 427.26)
       const dRing = document.getElementById('desktopTimerRing');
-      if (dRing) dRing.style.strokeDashoffset = (389.56 * (1 - frac)).toFixed(2);
+      if (dRing) dRing.style.strokeDashoffset = (427.26 * (1 - frac)).toFixed(2);
       document.getElementById('desktopTimerDigits').textContent = formatted;
       document.getElementById('desktopTimerTarget').textContent = `of ${targetFmt}`;
 
@@ -1676,12 +1923,18 @@
       document.getElementById('desktopPlayLabel').textContent = btnLabel;
       document.getElementById('mobileTimerPlayBtn').textContent = btnLabel;
 
-      // Highlight active preset
       document.querySelectorAll('.preset-btn').forEach(btn => {
         const val = parseInt(btn.getAttribute('data-preset'), 10);
         const active = val === appState.prefs.defaultRest;
-        btn.style.borderColor = active ? 'var(--accent)' : 'var(--border-subtle)';
-        btn.style.color = active ? 'var(--accent)' : 'var(--text-secondary)';
+        if (active) {
+          btn.style.backgroundColor = 'var(--ios-surface-elevated)';
+          btn.style.color = 'var(--ios-label)';
+          btn.style.boxShadow = '0 1px 3px rgba(0,0,0,0.14)';
+        } else {
+          btn.style.backgroundColor = 'transparent';
+          btn.style.color = 'var(--ios-label-secondary)';
+          btn.style.boxShadow = 'none';
+        }
       });
     }
 
@@ -1703,7 +1956,7 @@
             timerFinished = true;
             updateTimerUI();
             playRestChime();
-            showToast('Rest complete — next set!');
+            showToast('Rest complete — next set');
           }
         }
       }, 1000);
@@ -1746,7 +1999,7 @@
               timerFinished = true;
               updateTimerUI();
               playRestChime();
-              showToast('Rest complete — next set!');
+              showToast('Rest complete — next set');
             }
           }
         }, 1000);
@@ -1805,7 +2058,7 @@
       const stats = getDayStats(day);
       if (stats.setsDone === 0) return;
 
-      document.getElementById('finishModalTitle').textContent = `Log ${day.name} — ${day.type}`;
+      document.getElementById('finishModalTitle').textContent = `Log ${day.name} · ${day.type}`;
       document.getElementById('finishSetsStat').textContent = `${stats.setsDone}/${stats.totalSets}`;
       document.getElementById('finishVolumeStat').textContent = stats.volume.toLocaleString();
       document.getElementById('finishDurationStat').textContent = formatClockMMSS(sessionSeconds);
@@ -1843,7 +2096,6 @@
 
         if (doneSets.length > 0) {
           loggedExercises.push({ name, sets: doneSets });
-          // Save as next week's Previous baseline
           appState.previous[name] = sets.map(s => ({
             weight: s.weight || '',
             reps: s.reps || ''
@@ -1851,13 +2103,11 @@
         }
       });
 
-      // Update PRs
       const newPrs = computePotentialPrs(day);
       newPrs.forEach(p => {
         appState.prs[p.name] = { weight: p.weight, reps: p.reps, unit: p.unit, date: nowISO };
       });
 
-      // Push session record
       appState.history.unshift({
         id: 'sess_' + Date.now(),
         dateISO: nowISO,
@@ -1872,7 +2122,6 @@
         exercises: loggedExercises
       });
 
-      // Optionally clear checkmarks for fresh next week while preserving weight inputs
       if (document.getElementById('clearAfterLogCheckbox').checked) {
         day.exercises.forEach((ex, exIdx) => {
           const sets = getExerciseSets(day.id, exIdx, ex.sets);
@@ -1885,11 +2134,11 @@
       closeFinishModal();
       renderDayTabs();
       renderActiveDayContent();
-      showToast(`${day.name} workout logged to History`);
+      showToast(`${day.name} workout logged`);
     }
 
     // ====================================================
-    // 13. RESET DAY MODAL
+    // 13. RESET DAY ALERT
     // ====================================================
     function promptResetDay() {
       const day = ROUTINE_DATA[activeDayIndex];
@@ -1936,40 +2185,40 @@
       const listEl = document.getElementById('historyListContainer');
       if (hist.length === 0) {
         listEl.innerHTML = `
-          <div class="surface-card rounded-2xl p-8 text-center space-y-2">
-            <h3 class="font-display text-base font-bold text-primary">No Logged Sessions Yet</h3>
-            <p class="text-xs text-secondary max-w-sm mx-auto">Check off your sets during a workout and click "Finish &amp; Log Session" to track weekly volume and progressive overload.</p>
+          <div class="ios-card rounded-[22px] p-8 text-center space-y-2.5">
+            <h3 class="ios-title text-[17px] font-semibold text-ios-label">No Logged Sessions Yet</h3>
+            <p class="text-[13px] text-ios-secondary max-w-sm mx-auto">Check off your sets during a workout and tap "Finish Workout" to track weekly volume and progressive overload.</p>
             <div class="pt-2">
-              <button onclick="switchView('workout')" class="min-h-[44px] px-5 rounded-xl text-xs font-semibold btn-accent tap-scale">Back to Workout</button>
+              <button onclick="switchView('workout')" class="min-h-[44px] px-6 rounded-full text-[14px] font-semibold ios-btn-primary ios-tap">Back to Workout</button>
             </div>
           </div>
         `;
       } else {
         listEl.innerHTML = hist.map(item => `
-          <article class="surface-card rounded-2xl p-5 space-y-3">
-            <div class="flex items-start justify-between gap-3">
+          <article class="ios-card rounded-[22px] overflow-hidden">
+            <div class="px-5 py-4 flex items-start justify-between gap-3">
               <div>
-                <div class="text-xs text-muted">${formatLongDate(item.dateISO)} · ${formatClockMMSS(item.durationSec)}</div>
-                <h3 class="font-display text-base font-bold text-primary mt-0.5">${escapeHtml(item.dayName)} — ${escapeHtml(item.type)}</h3>
+                <div class="text-[12px] font-medium text-ios-secondary">${formatLongDate(item.dateISO)} · ${formatClockMMSS(item.durationSec)}</div>
+                <h3 class="ios-title text-[17px] font-semibold text-ios-label mt-0.5">${escapeHtml(item.dayName)} · ${escapeHtml(item.type)}</h3>
               </div>
-              <div class="flex items-center gap-3">
-                <div class="text-right font-mono tabular-nums">
-                  <div class="text-sm font-bold text-accent">${item.volume > 0 ? `${item.volume.toLocaleString()} ${item.unit}` : `${item.setsDone} sets`}</div>
-                  <div class="text-[11px] text-muted">${item.setsDone}/${item.totalSets} sets</div>
+              <div class="flex items-center gap-2">
+                <div class="text-right tabular-nums">
+                  <div class="text-[15px] font-bold text-ios-green">${item.volume > 0 ? `${item.volume.toLocaleString()} ${item.unit}` : `${item.setsDone} sets`}</div>
+                  <div class="text-[12px] text-ios-secondary">${item.setsDone}/${item.totalSets} sets</div>
                 </div>
-                <button onclick="deleteHistoryItem('${item.id}')" title="Delete session" aria-label="Delete session" class="min-w-[40px] min-h-[40px] rounded-xl text-muted hover:text-danger flex items-center justify-center transition-colors">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button onclick="deleteHistoryItem('${item.id}')" title="Delete session" aria-label="Delete session" class="min-w-[40px] min-h-[40px] rounded-full text-ios-tertiary hover:text-ios-red flex items-center justify-center transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
                 </button>
               </div>
             </div>
             ${item.exercises && item.exercises.length ? `
-              <div class="pt-2 border-t space-y-1.5 text-xs" style="border-color: var(--border-subtle);">
+              <div class="border-t ios-separator divide-y ios-separator text-[13px]">
                 ${item.exercises.map(ex => `
-                  <div class="flex items-baseline justify-between gap-3">
-                    <span class="font-medium text-primary truncate">${escapeHtml(ex.name)}</span>
-                    <span class="font-mono text-secondary tabular-nums shrink-0">
+                  <div class="px-5 py-2.5 flex items-baseline justify-between gap-3">
+                    <span class="font-medium text-ios-label truncate">${escapeHtml(ex.name)}</span>
+                    <span class="text-ios-secondary tabular-nums shrink-0">
                       ${ex.sets.map(s => s.weight ? `${s.weight}×${s.reps}` : `${s.reps}r`).join(' · ')}
                     </span>
                   </div>
@@ -1983,15 +2232,15 @@
       const prEl = document.getElementById('prBoardContainer');
       const prEntries = Object.entries(prs);
       if (prEntries.length === 0) {
-        prEl.innerHTML = `<div class="p-5 text-xs text-muted">Log weights during your sessions to automatically record your top lift for each exercise.</div>`;
+        prEl.innerHTML = `<div class="p-5 text-[13px] text-ios-secondary">Log weights during your sessions to automatically record your top lift for each exercise.</div>`;
       } else {
         prEl.innerHTML = prEntries.map(([name, pr]) => `
-          <div class="p-4 flex items-center justify-between gap-3">
+          <div class="px-5 py-3.5 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="text-sm font-semibold text-primary truncate">${escapeHtml(name)}</div>
-              <div class="text-[11px] text-muted mt-0.5">${formatShortDate(pr.date)}</div>
+              <div class="text-[14px] font-semibold text-ios-label truncate">${escapeHtml(name)}</div>
+              <div class="text-[12px] text-ios-secondary mt-0.5">${formatShortDate(pr.date)}</div>
             </div>
-            <div class="font-mono text-sm font-bold text-accent tabular-nums shrink-0">
+            <div class="text-[15px] font-bold text-ios-green tabular-nums shrink-0">
               ${pr.weight} ${pr.unit || appState.prefs.unit} × ${pr.reps}
             </div>
           </div>
@@ -2004,7 +2253,7 @@
       saveState();
       renderHistoryView();
       renderSidebarSummary();
-      showToast('Session removed from history');
+      showToast('Session removed');
     }
 
     function exportDataJson() {
@@ -2017,7 +2266,7 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Backup file downloaded');
+      showToast('Backup file exported');
     }
 
     function importDataJson(event) {
@@ -2037,7 +2286,7 @@
           renderHistoryView();
           renderDayTabs();
           renderActiveDayContent();
-          showToast('Backup restored successfully');
+          showToast('Backup restored');
         } catch (err) {
           showToast('Could not read backup file', true);
         }
@@ -2047,7 +2296,7 @@
     }
 
     // ====================================================
-    // 15. FULL WEEKLY PLAN OVERVIEW
+    // 15. WEEKLY PLAN OVERVIEW
     // ====================================================
     function renderWeeklyPlanView() {
       const grid = document.getElementById('weeklyPlanGrid');
@@ -2055,42 +2304,44 @@
         const isToday = idx === todayDayIndex;
         const totalSets = day.isRest ? 0 : day.exercises.reduce((s, e) => s + e.sets, 0);
         return `
-          <article class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4" style="${isToday ? `border-color: ${day.isRest ? 'var(--rest)' : 'var(--accent)'};` : ''}">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-2">
+          <article class="ios-card rounded-[22px] overflow-hidden flex flex-col justify-between" style="${isToday ? `border-color: ${day.isRest ? 'var(--ios-blue)' : 'var(--ios-green)'};` : ''}">
+            <div>
+              <div class="px-5 pt-4 pb-3 flex items-start justify-between gap-2">
                 <div>
-                  <div class="text-xs font-medium ${day.isRest ? 'text-rest' : 'text-accent'}">
+                  <div class="text-[12px] font-semibold ${day.isRest ? 'text-ios-blue' : 'text-ios-green'}">
                     ${day.type}${isToday ? ' · Today' : ''}
                   </div>
-                  <h2 class="font-display text-xl font-bold text-primary mt-0.5">${day.name}</h2>
+                  <h2 class="ios-title text-[20px] font-bold text-ios-label mt-0.5">${day.name}</h2>
                 </div>
-                ${!day.isRest ? `<span class="font-mono text-xs text-muted tabular-nums">${totalSets} sets</span>` : ''}
+                ${!day.isRest ? `<span class="text-[12px] font-medium text-ios-secondary tabular-nums">${totalSets} sets</span>` : ''}
               </div>
 
               ${day.isRest ? `
-                <p class="text-xs text-secondary leading-relaxed">${day.focus}. Focus on nutrition, hydration, sleep, and mobility.</p>
+                <p class="px-5 pb-4 text-[13px] text-ios-secondary leading-relaxed">${day.focus}. Focus on nutrition, hydration, sleep, and mobility.</p>
               ` : `
-                <ul class="space-y-2 pt-1 border-t text-xs" style="border-color: var(--border-subtle);">
+                <ul class="border-t ios-separator divide-y ios-separator text-[13px]">
                   ${day.exercises.map(ex => `
-                    <li class="flex items-baseline justify-between gap-2">
-                      <span class="text-primary font-medium">${escapeHtml(ex.name)}</span>
-                      <span class="font-mono text-secondary tabular-nums shrink-0">${ex.sets}×${ex.reps}</span>
+                    <li class="px-5 py-2.5 flex items-baseline justify-between gap-2">
+                      <span class="text-ios-label font-medium">${escapeHtml(ex.name)}</span>
+                      <span class="text-ios-secondary tabular-nums shrink-0">${ex.sets}×${ex.reps}</span>
                     </li>
                   `).join('')}
                 </ul>
               `}
             </div>
 
-            <button onclick="selectDay(${idx}); switchView('workout');" class="w-full min-h-[42px] rounded-xl surface-inset text-xs font-semibold text-primary hover:opacity-90 transition-opacity tap-scale">
-              Open ${day.name}
-            </button>
+            <div class="p-3 border-t ios-separator">
+              <button onclick="selectDay(${idx}); switchView('workout');" class="w-full min-h-[42px] rounded-full ios-fill text-[14px] font-semibold text-ios-blue hover:opacity-80 transition-opacity ios-tap">
+                Open ${day.name}
+              </button>
+            </div>
           </article>
         `;
       }).join('');
     }
 
     // ====================================================
-    // 16. UTILITIES (Clock, Toast, Escape, PWA Install)
+    // 16. UTILITIES (Clock, Dynamic Island Toast, PWA)
     // ====================================================
     function updateLiveClock() {
       const now = new Date();
@@ -2127,18 +2378,31 @@
     function showToast(message, isError = false) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'pointer-events-auto surface-card rounded-xl px-4 py-3 text-xs font-semibold flex items-center justify-between gap-2 shadow-lg';
-      el.style.borderColor = isError ? 'var(--danger)' : 'var(--accent)';
-      el.innerHTML = `<span class="text-primary">${escapeHtml(message)}</span>`;
+      el.className = 'pointer-events-auto ios-glass-float rounded-full px-4 py-2.5 text-[13px] font-semibold flex items-center gap-2 transition-all duration-200';
+      el.style.transform = 'translateY(-6px)';
+      el.style.opacity = '0';
+      const iconColor = isError ? 'var(--ios-red)' : 'var(--ios-green)';
+      el.innerHTML = `
+        <svg class="w-4 h-4 shrink-0" style="color:${iconColor}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          ${isError
+            ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 3a9 9 0 100 18 9 9 0 000-18z"/>'
+            : '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>'}
+        </svg>
+        <span class="text-ios-label">${escapeHtml(message)}</span>
+      `;
       container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.transform = 'translateY(0)';
+        el.style.opacity = '1';
+      });
       setTimeout(() => {
+        el.style.transform = 'translateY(-6px)';
         el.style.opacity = '0';
-        el.style.transition = 'opacity 200ms ease';
         setTimeout(() => el.remove(), 220);
-      }, 2800);
+      }, 2600);
     }
 
-    // PWA Install Handling (No window.alert!)
+    // PWA Install Handling
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -2158,11 +2422,10 @@
           deferredPrompt = null;
         });
       } else {
-        showToast('Use your browser menu and choose "Install app" or "Add to Home Screen"');
+        showToast('Tap Share and choose "Add to Home Screen"');
       }
     }
 
-    // Register Service Worker for Offline Caching
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
